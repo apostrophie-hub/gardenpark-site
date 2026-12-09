@@ -110,13 +110,15 @@ h1 .strip:nth-child(3){transform:rotate(-1deg);margin-top:.08em;color:var(--bric
 
 /* story letter */
 .story{padding:clamp(70px,8vw,110px) 0}
-.letter{position:relative;max-width:860px;margin:0 auto;background:#fffdf8 repeating-linear-gradient(transparent 0 37px,#dfe8f3 37px 38px);background-position:0 86px;
+.letter{position:relative;max-width:860px;margin:0 auto;background:#fffdf8;
   padding:clamp(40px,6vw,70px) clamp(28px,6vw,80px) clamp(36px,5vw,60px) clamp(56px,8vw,110px);box-shadow:0 30px 60px -40px rgba(29,52,69,.6);transform:rotate(-.6deg)}
 .letter .margin{position:absolute;top:0;bottom:0;left:clamp(38px,5vw,74px);width:2px;background:#eab3a9}
 .letter h2{font-size:clamp(50px,6vw,84px);margin-bottom:22px;max-width:7em}
 .letter h2 span{color:var(--brick)}
-.letter p{position:relative;font-size:clamp(16.5px,1.5vw,19px);line-height:2;margin:0 0 6px;color:#2f2c27}
-.letter .sign{font:400 clamp(24px,2.4vw,30px)/1.4 var(--kid);color:var(--navy);margin-top:18px}
+.lines{background:repeating-linear-gradient(transparent 0 37px,#dfe8f3 37px 38px);margin-right:calc(-1 * clamp(28px,6vw,80px));padding-right:clamp(28px,6vw,80px)}
+.letter p{position:relative;font-size:clamp(16.5px,1.5vw,18.5px);line-height:38px;margin:0;color:#2f2c27}
+.letter p+p{text-indent:2em}
+.letter .sign{font:400 clamp(22px,2.2vw,27px)/38px var(--kid);color:var(--navy);text-indent:0!important;padding-top:38px}
 .letter .mark{position:absolute;right:clamp(16px,4vw,48px);top:-34px;width:160px;background:#fff;padding:10px;transform:rotate(6deg);box-shadow:0 12px 24px -16px rgba(29,52,69,.6)}
 .letter .mark img{mix-blend-mode:multiply}
 
@@ -156,7 +158,7 @@ footer a{color:var(--navy)}
 <section class="hero" id="top"><div class="wrap">
   <div>
     <span class="eyebrow">a family run press</span>
-    <h1><span class="strip">Books that bring</span><span class="strip">families</span><span class="strip">together.</span></h1>
+    <h1><span class="strip">Books that</span><span class="strip">bring families</span><span class="strip">together.</span></h1>
     <p class="lede">We believe stories grow best close to home. Stories that spark laughter at bedtime, devotionals that open gentle conversations about faith, and puzzle books that bring generations together at the table.</p>
     <div class="ctas">
       <a class="btn" href="https://www.amazon.com/stores/author/B0FGJG274X/allbooks" target="_blank" rel="noopener">Shop all books on Amazon →</a>
@@ -244,10 +246,12 @@ footer a{color:var(--navy)}
   <article class="letter"><span class="margin"></span>
     <div class="mark"><img src="logos/garden-park-mark.png" alt="" width="947" height="552"></div>
     <h2>Made around the <span>kitchen table.</span></h2>
+    <div class="lines">
     <p>Garden Park Publishing is a charming, family run press that believes stories grow best close to home. We craft books that parents can hand to their kids with confidence: stories that spark laughter at bedtime, devotionals that open gentle conversations about faith, and puzzle books that bring generations together at the table.</p>
     <p>Every title we release follows one simple rule: bring families closer. From our Word Search and Devotional series to modern tales of everyday heroes, each page is designed for shared reading and real world hope.</p>
     <p>We edit around the kitchen table, test ideas on our own children, and print only what we'd proudly place on our living room shelf. When you see the Garden Park name, you know the story inside was made with care, honesty, and a quiet love for home.</p>
     <p class="sign">Thank you for letting our family read with yours. ♥</p>
+    </div>
   </article>
 </div></section>
 
