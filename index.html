@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Park Publishing | Stories that bring families closer to home</title>
+<meta name="description" content="Garden Park Publishing is an independent family publisher. Three imprints: Vessel Books, Garden Park Originals and Pop Pop!. Shop all books on Amazon.">
+<meta property="og:title" content="Garden Park Publishing">
+<meta property="og:description" content="Stories that bring families closer to home. Three imprints. One shelf.">
+<meta name="theme-color" content="#1f3a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a2b'/%3E%3Cpath d='M16 52V30a16 16 0 0 1 32 0v22' fill='none' stroke='%23f6f1e6' stroke-width='5'/%3E%3Cpath d='M32 50V36m0 6c-5 0-8-3-8-8 5 0 8 3 8 8zm0-3c4 0 7-3 7-7-4 0-7 3-7 7z' fill='%23c8643b' stroke='%23c8643b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f3a2b;--green2:#2c4f3b;--sage:#a9b89a;--cream:#f6f1e6;--paper:#fbf8f1;
+  --clay:#c8643b;--ink:#1b1a17;--mute:#5d5a52;
+  --vessel:#2b3f63;--orig:#1f3a2b;--pop:#e8a93b;
+  --serif:"Cardo",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--paper);padding:10px 14px;z-index:9}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+
+/* nav */
+header{padding:22px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.brand b{font:700 21px/1 var(--serif);letter-spacing:.01em}
+.brand small{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.shop{font:700 15px var(--sans);text-decoration:none;border-bottom:2px solid var(--clay);padding-bottom:2px}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
+.eyebrow{font:500 12.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clay)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+h1{font-size:clamp(46px,6.6vw,92px);letter-spacing:-.015em;margin:14px 0 22px;text-wrap:balance}
+h1 em{color:var(--green2)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:32em;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--green);color:var(--cream);font:700 16px var(--sans);text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:var(--green2);transform:translateY(-2px)}
+.btn.line{background:none;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.line:hover{background:var(--green);color:var(--cream)}
+
+/* shelf art */
+.shelf{position:relative;aspect-ratio:1/1;background:var(--green);border-radius:clamp(160px,20vw,260px) clamp(160px,20vw,260px) 18px 18px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 12% calc(12% + 12px)}
+.shelf::before{content:"";position:absolute;inset:7%;border:2px solid rgba(246,241,230,.22);border-bottom:0;border-radius:inherit}
+.shelf .plank{position:absolute;left:8%;right:8%;bottom:12%;height:12px;background:#d8c9a6;border-radius:3px}
+.books{position:relative;display:flex;align-items:flex-end;gap:8px;height:62%}
+.book{width:clamp(44px,5.4vw,68px);border-radius:4px 4px 2px 2px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:700 clamp(12px,1.1vw,15px) var(--serif);letter-spacing:.06em;color:var(--cream);box-shadow:inset -6px 0 0 rgba(0,0,0,.12)}
+.book.v{height:96%;background:var(--vessel)}
+.book.o{height:84%;background:var(--clay)}
+.book.p{height:72%;background:var(--pop);color:var(--ink)}
+.sprout{position:absolute;right:14%;bottom:calc(12% + 12px);width:58px;height:auto}
+
+/* imprints */
+.imprints{background:var(--paper);padding:clamp(64px,9vw,120px) 0;border-top:1px solid #e6dcc6;border-bottom:1px solid #e6dcc6}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
+h2{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.01em}
+.head p{max-width:30em;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;background:var(--cream);border-radius:18px;padding:30px 28px 28px;display:flex;flex-direction:column;gap:14px;border:1px solid #e6dcc6;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(31,58,43,.45)}
+.tab{width:56px;height:8px;border-radius:99px}
+.card h3{font-size:34px}
+.card .for{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.card p{margin:0;color:#3f3c35}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:99px;background:var(--paper);border:1px solid #e3d8c0}
+.card a{margin-top:auto;padding-top:8px;font-weight:700;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.v .tab{background:var(--vessel)}.o .tab{background:var(--clay)}.p .tab{background:var(--pop)}
+.p h3 span{color:var(--clay)}
+
+/* promise */
+.promise{padding:clamp(64px,9vw,120px) 0}
+.promise .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.promise h3{font-size:28px;margin-bottom:8px}
+.promise p{margin:0;color:var(--mute)}
+.promise .n{font:700 13px var(--sans);color:var(--clay);letter-spacing:.2em;margin-bottom:14px;display:block}
+
+/* close */
+.close{background:var(--green);color:var(--cream);padding:clamp(64px,9vw,120px) 0;text-align:center}
+.close h2{font-size:clamp(40px,5.6vw,76px);max-width:14em;margin:0 auto 18px;text-wrap:balance}
+.close p{color:var(--sage);margin:0 auto 32px;max-width:30em}
+.close .btn{background:var(--cream);color:var(--green)}
+.close .btn:hover{background:#fff}
+footer{background:var(--green);color:var(--sage);font-size:14px;border-top:1px solid rgba(246,241,230,.14)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px var(--pad)}
+footer a{color:var(--cream)}
+
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr}.shelf{max-width:440px}.grid,.promise .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Garden Park Publishing, home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3a2b"/><path d="M16 52V30a16 16 0 0 1 32 0v22" fill="none" stroke="#f6f1e6" stroke-width="5"/><path d="M32 50V36m0 6c-5 0-8-3-8-8 5 0 8 3 8 8zm0-3c4 0 7-3 7-7-4 0-7 3-7 7z" fill="#c8643b" stroke="#c8643b" stroke-width="2"/></svg>
+    <span><b>Garden Park</b><small>Publishing</small></span>
+  </a>
+  <a class="shop" href="https://www.amazon.com/stores/author/B0FGJG274X/allbooks" target="_blank" rel="noopener">Shop on Amazon →</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="eyebrow">Independent family publisher</span>
+    <h1>Stories that bring families <em>closer to home.</em></h1>
+    <p class="lede">Garden Park Publishing makes books for the whole family. Faith for the quiet hour, stories worth passing down, and puzzles for the car ride. Three imprints. One shelf.</p>
+    <div class="ctas">
+      <a class="btn" href="https://www.amazon.com/stores/author/B0FGJG274X/allbooks" target="_blank" rel="noopener">Shop all books on Amazon →</a>
+      <a class="btn line" href="#imprints">Meet the imprints</a>
+    </div>
+  </div>
+  <div class="shelf" aria-hidden="true">
+    <div class="plank"></div>
+    <div class="books">
+      <div class="book v">Vessel Books</div>
+      <div class="book o">Originals</div>
+      <div class="book p">Pop Pop!</div>
+    </div>
+    <svg class="sprout" viewBox="0 0 60 70"><path d="M30 70V34" stroke="#a9b89a" stroke-width="4"/><path d="M30 44C16 44 6 34 6 20c14 0 24 10 24 24zM30 38c12 0 22-9 22-22-12 0-22 9-22 22z" fill="#a9b89a"/></svg>
+  </div>
+</div></section>
+
+<section class="imprints" id="imprints"><div class="wrap">
+  <div class="head">
+    <h2>Three imprints.<br>One family shelf.</h2>
+    <p>Every imprint has one job. Find the shelf that fits the reader in your house, then grab the book on Amazon.</p>
+  </div>
+  <div class="grid">
+    <article class="card v">
+      <span class="tab"></span>
+      <span class="for">For faith</span>
+      <h3>Vessel Books</h3>
+      <p>Books that keep Scripture close. Made for quiet mornings, small groups and families who want to grow in the Word together.</p>
+      <ul><li>Devotionals</li><li>Bible trivia</li><li>Guided journals</li><li>Bible word searches</li></ul>
+      <a href="https://www.amazon.com/stores/author/B0FGJG274X/allbooks" target="_blank" rel="noopener">See the books →</a>
+    </article>
+    <article class="card o">
+      <span class="tab"></span>
+      <span class="for">For growing readers</span>
+      <h3>Garden Park Originals</h3>
+      <p>Original stories and practical books for readers who want to be carried away or built up. Sometimes both.</p>
+      <ul><li>Chapter books</li><li>Novels</li><li>Self improvement</li></ul>
+      <a href="https://www.amazon.com/stores/author/B0FGJG274X/allbooks" target="_blank" rel="noopener">See the books →</a>
+    </article>
+    <article class="card p">
+      <span class="tab"></span>
+      <span class="for">For kids</span>
+      <h3>Pop Pop<span>!</span></h3>
+      <p>Bright, busy books that keep little hands moving and little minds sharp. Screen free fun for road trips, rainy days and waiting rooms.</p>
+      <ul><li>Word searches</li><li>Activity books</li></ul>
+      <a href="https://www.amazon.com/stores/author/B0FGJG274X/allbooks" target="_blank" rel="noopener">See the books →</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="promise"><div class="wrap">
+  <div><span class="n">01</span><h3>Made for families</h3><p>Every title is chosen with the whole house in mind, from the youngest reader to the oldest.</p></div>
+  <div><span class="n">02</span><h3>In print and on Kindle</h3><p>Print books for the kitchen table. Kindle editions where the format fits the book.</p></div>
+  <div><span class="n">03</span><h3>Easy to find</h3><p>Every Garden Park book lives in one place: our author store on Amazon.</p></div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2>Find your next family read.</h2>
+  <p>Browse every Garden Park book in one place.</p>
+  <a class="btn" href="https://www.amazon.com/stores/author/B0FGJG274X/allbooks" target="_blank" rel="noopener">Shop all books on Amazon →</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Garden Park Publishing. An Apostrophie company.</span>
+  <span>Site by <a href="https://contrarian.apostrophie.org" target="_blank" rel="noopener">Contrarian</a></span>
+</div></footer>
+</body>
+</html>
