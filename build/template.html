@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Park Publishing | Books That Bring Families Together</title>
+<meta name="claude:search" content="A storybook garden website for Garden Park Publishing, a family run book publisher with six imprints. Visitors walk through a sunny painted garden, browse the imprints as seed packets, water a garden bed, and follow links to the Amazon bookshop. Layered, illustrated and gentle, like a children's picture book.">
+<meta name="description" content="Garden Park Publishing is a family run press. Devotionals, stories and puzzle books that bring families closer. Shop all six imprints on Amazon.">
+<meta property="og:title" content="Garden Park Publishing">
+<meta property="og:description" content="Books that bring families together.">
+<meta property="og:image" content="https://gardenparkpublishing.com/logos/garden-park-publishing.png">
+<meta name="theme-color" content="#F3E8CC">
+<link rel="icon" type="image/png" href="logos/garden-park-icon.png">
+<link rel="apple-touch-icon" href="logos/garden-park-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem('gp-gate'))document.documentElement.classList.add('nogate')}catch(e){}</script>
+<style>
+/*
+VOICE   warm and unhurried, a family press that lives in a walled garden
+IDEA    a painted cottage garden you walk through; every imprint is a seed packet
+PICTURE layered gouache style garden on a sunny day: wisteria, the brick house from the logo, a robin, a deep border
+COLOUR  seed paper, shutter teal from the logo, leaf greens, poppy for the one action, wisteria and rose as flowers
+TYPE    Fraunces, soft and slightly wonky, set in heavy capitals for titles; Fraunces text for reading
+LAYOUT  hero scene, seed packets, interactive garden with our story, the bookshop, a hedge footer with the name in giant letters
+*/
+:root{@@VARS_DAY@@;--hd1:#234A33;--hd2:#2F5E40;--chip:rgba(251,245,230,.9);--chipline:rgba(30,74,87,.14);color-scheme:light;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .14 0 0 0 .9 -.33'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--speck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97 0 0 0 0 .93 0 0 0 0 .82 0 0 0 1.9 -1.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pk{@@VARS_DAY@@}
+@@CLASSES@@
+.vn{fill:none;stroke:var(--l5);stroke-width:1.6;opacity:.45}.lhl{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:.14}.rhl{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:.45}
+.hd1{fill:var(--hd1)}.hd2{fill:var(--hd2)}.dim{opacity:.45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper) var(--grain);color:var(--text);font:17px/1.6 'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 50,'WONK' 0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.wm{font-family:'Fraunces',Georgia,serif;font-weight:900;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;text-transform:uppercase;line-height:.92;letter-spacing:-.004em;color:var(--ink);margin:0;text-wrap:balance}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.inky{background:var(--speck),linear-gradient(var(--ink),var(--ink));-webkit-background-clip:text;background-clip:text;color:transparent}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pp);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;text-decoration:none}.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>@@DEFS@@</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+.curtain{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.curtain .cvl,.curtain .cvr{position:absolute;top:0;height:100%;width:64vw;transition:transform .72s cubic-bezier(.7,0,.25,1);will-change:transform}
+.curtain .cvl{left:0;transform:translateX(-106%)}.curtain .cvr{right:0;transform:translateX(106%)}
+.curtain .cvr svg{transform:scaleX(-1)}
+.cv{display:block;width:100%;height:100%}
+.curtain.gate .cvl{animation:gl 1.5s .5s cubic-bezier(.7,0,.25,1) both}.curtain.gate .cvr{animation:gr 1.5s .5s cubic-bezier(.7,0,.25,1) both}
+@keyframes gl{from{transform:none}to{transform:translateX(-106%)}}@keyframes gr{from{transform:none}to{transform:translateX(106%)}}
+html.nogate .curtain.gate .cvl,html.nogate .curtain.gate .cvr{animation:none}
+@media (prefers-reduced-motion:reduce){.curtain{display:none}}
+</style>
+<div class="curtain gate" aria-hidden="true"><div class="cvl">@@CURTAIN_L@@</div><div class="cvr">@@CURTAIN_R@@</div></div>
+
+<style>
+.bar{position:fixed;top:14px;left:14px;right:14px;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.chip{background:var(--chip);border:1px solid var(--chipline);box-shadow:0 6px 18px rgba(30,40,20,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mark{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px 6px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.01em}
+.mark svg{width:30px;height:26px}
+.ctrls{display:flex;gap:8px;align-items:center}
+.menu-btn{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--ink);font:650 15px/1 'Fraunces',Georgia,serif;padding:0 15px;min-height:40px;border-radius:999px;cursor:pointer}
+.menu-btn svg,.round svg{width:18px;height:18px;flex:none}
+.round{width:48px;height:48px;border-radius:50%;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.menu-btn{min-height:48px;padding:0 18px;font-weight:800;background:var(--chip)}
+@media (max-width:700px){.mark span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.mark{padding:6px 10px}.bar{top:10px;left:10px;right:10px}}
+.menu{position:fixed;inset:0;z-index:70;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(var(--sky1),var(--paper) 70%);opacity:0;transition:opacity .35s}
+.menu.open{opacity:1}
+.menu[hidden]{display:none}
+.mfringe{position:absolute;top:0;left:0;width:100%;height:clamp(80px,8vw,130px);pointer-events:none}
+.mflow{position:absolute;left:calc(50% - 50vw);bottom:0;width:100vw;height:clamp(110px,15vw,220px);pointer-events:none;z-index:-1}
+.menu .close{position:fixed;top:14px;right:14px;z-index:3}
+.menu-in{position:relative;z-index:2;max-width:1180px;min-height:100%;margin:0 auto;padding:clamp(110px,12vw,150px) max(5vw,20px) clamp(150px,17vw,240px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,90px);align-items:center}
+.post{position:relative;display:grid;gap:clamp(14px,2vw,22px);padding:30px 0 40px}
+.pole{position:absolute;left:50%;top:0;bottom:-40px;width:22px;margin-left:-11px;background:linear-gradient(90deg,#5A3A22,#9A6A42 45%,#6A4228);clip-path:polygon(50% 0,100% 18px,100% 100%,0 100%,0 18px);border-radius:0 0 4px 4px}
+.sign{position:relative;display:block;width:max-content;text-decoration:none;filter:drop-shadow(0 8px 10px rgba(40,30,10,.22));transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.sign.r{margin-left:calc(50% - 16px)}.sign.l{margin-left:auto;margin-right:calc(50% - 16px)}
+.board{display:grid;gap:3px;padding:16px 54px 17px 26px;background:var(--grain),var(--c);color:#FFF8EA;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%)}
+.sign.l .board{padding:16px 26px 17px 54px;clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 50%)}
+.board b{font-family:'Fraunces',Georgia,serif;font-weight:900;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;text-transform:uppercase;font-size:clamp(22px,2.3vw,34px);line-height:1;letter-spacing:.01em;white-space:nowrap}
+.board small{max-width:24ch;font-size:14.5px;line-height:1.35;font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;opacity:.88}
+.sign.r:hover,.sign.r:focus-visible{transform:rotate(0) translateX(8px)}.sign.l:hover,.sign.l:focus-visible{transform:rotate(0) translateX(-8px)}
+.menu.open .sign{animation:swing .8s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i) * 80ms + 80ms)}
+@keyframes swing{from{opacity:0;transform:translateY(-34px) rotate(calc(var(--r) * -4))}}
+.mimp h2{font-size:clamp(30px,3.2vw,46px)}
+.mimp ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.mi{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 10px 8px 8px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background .2s}
+.mi:hover{background:rgba(255,255,255,.55)}
+.mlogo{flex:none;display:grid;place-items:center;width:58px;height:58px;padding:5px;background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(40,30,10,.14)}
+.mlogo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.mi b{display:block;font-weight:800;font-size:17px;line-height:1.2}
+.mi small{display:block;font-size:13.5px;color:var(--soft);line-height:1.3}
+.menu.open .mimp{animation:rise .7s .35s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:960px){.menu-in{grid-template-columns:minmax(0,1fr);align-items:start}.pole{left:26px}.sign.r,.sign.l{margin-left:16px;margin-right:0}.sign.l .board{padding:16px 54px 17px 26px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%)}.sign.l:hover,.sign.l:focus-visible{transform:rotate(0) translateX(8px)}.board b{font-size:clamp(22px,6.2vw,30px)}}
+@media (max-width:620px){.mimp ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="bar">
+  <a class="mark chip" href="#top" aria-label="Garden Park Publishing, back to the top">@@LOGO@@<span>Garden Park</span></a>
+  <div class="ctrls">
+    <button class="menu-btn chip" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,8H21M3,16H15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Menu</span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" hidden aria-label="Main">
+  @@MENU_FRINGE@@
+  <button class="round chip close" type="button" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,5L19,19M19,5L5,19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <div class="menu-in">
+    <div class="post">
+      <span class="pole" aria-hidden="true"></span>
+      <a class="sign l" href="#imprints" style="--r:-2deg;--i:0;--c:#1E4A57"><span class="board"><b>Imprints</b><small>Six imprints, one family shelf</small></span></a>
+      <a class="sign r" href="#garden" style="--r:1.6deg;--i:1;--c:#3F7A3F"><span class="board"><b>The garden</b><small>Our story, and a watering can</small></span></a>
+      <a class="sign l" href="#bookshop" style="--r:-1deg;--i:2;--c:#6A55A6"><span class="board"><b>The bookshop</b><small>Find a book to take home</small></span></a>
+      <a class="sign r" href="@@AMZ@@" target="_blank" rel="noopener" style="--r:2deg;--i:3;--c:#CF4A34"><span class="board"><b>Shop on Amazon</b><small>Every title from every imprint</small></span></a>
+    </div>
+    <div class="mimp">
+      <h2 class="inky">Our imprints</h2>
+      <ul>@@MENU_IMPRINTS@@</ul>
+    </div>
+    @@MENU_FLOWERS@@
+  </div>
+</nav>
+
+<main id="main">
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1120px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 72%)}
+.layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.layer svg{position:absolute;display:block}
+.sky{inset:0;width:100%;height:100%}
+.far-l svg{left:0;bottom:35.5%;width:100%;height:auto}
+.lawn-l svg{left:0;bottom:0;width:100%;height:42%;overflow:visible}
+.jets path{fill:none;stroke:#EAF6F8;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 7;animation:jet 1.1s linear infinite;opacity:.9}
+.ripple ellipse{fill:none;stroke:#fff;stroke-width:1.2;opacity:.6;transform-box:fill-box;transform-origin:center;animation:rip 2.6s ease-out infinite}
+@keyframes jet{to{stroke-dashoffset:-24}}@keyframes rip{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.house-l svg{left:max(1vw,6px);bottom:19%;width:clamp(250px,31vw,540px);height:auto}
+.robin-l svg{right:max(2.5vw,8px);bottom:4%;width:clamp(150px,21vw,360px);height:auto}
+.front-l svg{left:0;bottom:0;width:100%;height:clamp(200px,34%,420px)}
+.wis-l svg,.wis-r svg{top:-3vh;width:clamp(230px,34vw,600px);height:auto}
+.wis-l svg{left:-3vw}.wis-r svg{right:-3vw;transform:scaleX(-1)}
+.title{position:absolute;left:0;right:0;top:19%;margin:0 auto;width:min(94vw,1320px);text-align:center;z-index:6;will-change:transform}
+.t1{display:block;font-size:clamp(54px,9.4vw,168px);letter-spacing:-.01em}
+.t2{display:block;font-size:clamp(17px,2.4vw,36px);letter-spacing:.36em;margin:.42em 0 0 .36em;font-weight:800}
+.tag{margin:.8em auto 1.2em;font-size:clamp(18px,1.7vw,24px);font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--text);max-width:30ch}
+.cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:16px 44px 18px;color:#FFF8EA;font-weight:700;font-size:18px;text-decoration:none;font-variation-settings:'SOFT' 100}
+.cta .brush{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.cta svg:not(.brush){width:22px;height:22px;transition:transform .25s}
+.cta:hover .brush{transform:scale(1.05,1.08) rotate(-1deg)}.cta:hover svg:not(.brush){transform:translateX(5px)}
+.bee,.bfly{position:absolute;z-index:5;pointer-events:none}
+.bee{width:30px}.bee svg,.bfly svg{display:block;width:100%;height:auto}
+.bee .bw{transform-origin:0 -8px;animation:flut .06s linear infinite alternate}
+@keyframes flut{to{transform:scaleY(.3)}}
+.b1{left:16%;bottom:24%;animation:b1 11s ease-in-out infinite}.b2{left:58%;bottom:17%;animation:b2 9s ease-in-out infinite}.b3{left:80%;bottom:33%;animation:b1 13s ease-in-out -4s infinite reverse}
+@keyframes b1{0%,100%{transform:translate(0,0)}20%{transform:translate(80px,-46px)}45%{transform:translate(150px,6px)}70%{transform:translate(60px,30px)}}
+@keyframes b2{0%,100%{transform:translate(0,0)}30%{transform:translate(-90px,-30px)}60%{transform:translate(-30px,-70px)}80%{transform:translate(40px,-20px)}}
+.bfly{width:44px}.bfa{left:27%;bottom:34%;animation:bf1 17s ease-in-out infinite}.bfb{left:69%;bottom:40%;animation:bf2 21s ease-in-out infinite}
+.bfly .wl,.bfly .wr{transform-origin:0 0;animation:flap .24s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.18)}}
+@keyframes bf1{0%,100%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(120px,-90px) rotate(10deg)}50%{transform:translate(240px,-20px) rotate(-4deg)}75%{transform:translate(110px,40px) rotate(6deg)}}
+@keyframes bf2{0%,100%{transform:translate(0,0) rotate(6deg)}30%{transform:translate(-140px,-60px) rotate(-10deg)}60%{transform:translate(-60px,-140px) rotate(4deg)}}
+@media (max-width:700px){
+ .title{top:13%}.t1{font-size:clamp(56px,18.5vw,120px);line-height:.86}.t2{font-size:clamp(15px,4.4vw,22px);letter-spacing:.3em}
+ .tag{font-size:18px;margin:.7em auto 1em}
+ .far-l svg{bottom:39%;width:180%;left:-40%}.lawn-l svg{height:46%}
+ .house-l svg{width:48vw;bottom:27%;left:-7vw}.robin-l svg{width:36vw;bottom:7%;right:-2vw}
+ .front-l svg{height:28%}.wis-l svg,.wis-r svg{width:46vw;top:-2vh}
+ .b3,.bfb{display:none}
+}
+@media (max-height:720px) and (min-width:701px){.title{top:16%}.t1{font-size:clamp(54px,9vw,130px)}}
+@media (max-aspect-ratio:6/5) and (min-width:701px){.title{top:16%}.far-l svg{bottom:44%}.lawn-l svg{height:51%}.house-l svg{bottom:25%;width:clamp(250px,36vw,540px)}.robin-l svg{width:clamp(150px,25vw,360px)}}
+</style>
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="layer" data-depth=".45">@@SKY@@</div>
+  <div class="layer far-l" data-depth=".32">@@FAR@@</div>
+  <div class="layer lawn-l" data-depth=".2">@@LAWN@@</div>
+  <div class="layer house-l" data-depth=".17">@@HOUSE@@</div>
+  <div class="layer robin-l" data-depth=".07">@@ROBIN@@</div>
+  <div class="layer front-l" data-depth="0">@@FRONT@@</div>
+  <span class="bee b1" aria-hidden="true"><svg viewBox="-20 -18 40 30"><g class="bw"><ellipse cx="-3" cy="-8" rx="7" ry="4.6" fill="#fff" opacity=".8" transform="rotate(-25 -3 -8)"/><ellipse cx="4" cy="-8" rx="6" ry="4" fill="#fff" opacity=".7" transform="rotate(20 4 -8)"/></g><ellipse rx="10" ry="7" class="bt"/><path d="M-3,-6.6V6.6M3,-6V6" stroke="#2a2118" stroke-width="2.6"/><circle cx="-10" cy="-1" r="4.4" fill="#2a2118"/></svg></span>
+  <span class="bee b2" aria-hidden="true"><svg viewBox="-20 -18 40 30"><g class="bw"><ellipse cx="-3" cy="-8" rx="7" ry="4.6" fill="#fff" opacity=".8" transform="rotate(-25 -3 -8)"/><ellipse cx="4" cy="-8" rx="6" ry="4" fill="#fff" opacity=".7" transform="rotate(20 4 -8)"/></g><ellipse rx="10" ry="7" class="bt"/><path d="M-3,-6.6V6.6M3,-6V6" stroke="#2a2118" stroke-width="2.6"/><circle cx="-10" cy="-1" r="4.4" fill="#2a2118"/></svg></span>
+  <span class="bee b3" aria-hidden="true"><svg viewBox="-20 -18 40 30"><g class="bw"><ellipse cx="-3" cy="-8" rx="7" ry="4.6" fill="#fff" opacity=".8" transform="rotate(-25 -3 -8)"/><ellipse cx="4" cy="-8" rx="6" ry="4" fill="#fff" opacity=".7" transform="rotate(20 4 -8)"/></g><ellipse rx="10" ry="7" class="bt"/><path d="M-3,-6.6V6.6M3,-6V6" stroke="#2a2118" stroke-width="2.6"/><circle cx="-10" cy="-1" r="4.4" fill="#2a2118"/></svg></span>
+  <span class="bfly bfa" aria-hidden="true"><svg viewBox="-24 -22 48 42"><g class="wl"><path d="M0,-2C-6,-18 -22,-21 -22,-8C-22,0 -10,2 0,0Z" fill="#FFF7E6"/><path d="M-22,-8C-22,-14 -18,-18 -14,-18C-16,-14 -18,-11 -22,-8Z" fill="#E8913A"/><path d="M0,0C-10,2 -18,10 -14,16C-10,20 -2,12 0,2Z" fill="#F7EBD3"/></g><g class="wr"><path d="M0,-2C6,-18 22,-21 22,-8C22,0 10,2 0,0Z" fill="#FFF7E6"/><path d="M22,-8C22,-14 18,-18 14,-18C16,-14 18,-11 22,-8Z" fill="#E8913A"/><path d="M0,0C10,2 18,10 14,16C10,20 2,12 0,2Z" fill="#F7EBD3"/></g><ellipse rx="2" ry="9" fill="#3a2a1e"/></svg></span>
+  <span class="bfly bfb" aria-hidden="true"><svg viewBox="-24 -22 48 42"><g class="wl"><path d="M0,-2C-6,-18 -22,-21 -22,-8C-22,0 -10,2 0,0Z" fill="#7FA7D9"/><path d="M0,0C-10,2 -18,10 -14,16C-10,20 -2,12 0,2Z" fill="#9DBCE3"/><circle cx="-14" cy="-9" r="2" fill="#fff"/></g><g class="wr"><path d="M0,-2C6,-18 22,-21 22,-8C22,0 10,2 0,0Z" fill="#7FA7D9"/><path d="M0,0C10,2 18,10 14,16C10,20 2,12 0,2Z" fill="#9DBCE3"/><circle cx="14" cy="-9" r="2" fill="#fff"/></g><ellipse rx="2" ry="9" fill="#2a2118"/></svg></span>
+  <div class="layer wis-l" data-depth="-.05">@@WIS_L@@</div>
+  <div class="layer wis-r" data-depth="-.05">@@WIS_R@@</div>
+  <div class="title" data-depth=".26">
+    <h1 id="h1"><span class="t1 inky">Garden Park</span><span class="t2 inky">Publishing</span></h1>
+    <p class="tag">Books that bring families together.</p>
+    <a class="cta" href="@@AMZ@@" target="_blank" rel="noopener">@@BRUSH@@<span>Visit the bookshop</span>@@ARROW@@</a>
+  </div>
+</section>
+
+<style>
+.imp{position:relative;padding:0 0 clamp(70px,9vw,130px)}
+.fringe{display:block;width:100%;height:clamp(84px,9vw,150px);margin-top:-2px}
+h2{font-size:clamp(40px,5.8vw,84px)}
+.lede{max-width:46ch;font-size:clamp(18px,1.5vw,21px);margin:.75em 0 0;color:var(--text)}
+.pks{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3.2vw,46px) clamp(22px,3vw,40px)}
+@media (max-width:980px){.pks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.pks{grid-template-columns:minmax(0,1fr)}}
+.pkw{filter:drop-shadow(0 16px 18px rgba(52,38,14,.16)) drop-shadow(0 2px 2px rgba(52,38,14,.14));transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.pkw:nth-child(3n+1){transform:rotate(-.6deg)}.pkw:nth-child(3n+2){transform:rotate(.5deg) translateY(10px)}.pkw:nth-child(3n){transform:rotate(-.3deg)}
+.pkw:hover{transform:translateY(-8px) rotate(-1deg)}
+.pk{height:100%;display:flex;flex-direction:column;background:var(--paper2) var(--grain);color:var(--ink);clip-path:@@ZIGZAG@@;padding:28px 22px 16px}
+.pk-art{position:relative;margin:0 -8px}
+.vg{display:block;width:100%;height:auto}
+.pk-logo{position:absolute;left:12px;bottom:-30px;width:92px;height:92px;padding:7px;background:#fff;border-radius:5px;box-shadow:0 8px 16px rgba(40,30,10,.22);transform:rotate(-4deg);display:grid;place-items:center}
+.pk-logo.wide{width:156px;height:64px;padding:6px 8px}
+.pk-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.pk h3{font-size:clamp(25px,2.3vw,32px);margin:50px 0 10px}
+.pk p{margin:0 0 20px;font-size:16.5px;line-height:1.55;flex:1;color:#34433E}
+.pk-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) 50px;border-top:1.5px solid rgba(30,74,87,.22);font-size:13.5px;line-height:1.3;color:#34433E}
+.pk-row span{display:flex;gap:8px;align-items:center;padding:12px 10px 4px 0}
+.pk-row span+span{border-left:1.5px solid rgba(30,74,87,.22);padding-left:10px}
+.pk-row span svg{width:20px;height:20px;flex:none;fill:var(--ink);color:var(--ink)}
+.pk-row a{display:grid;place-items:center;border-left:1.5px solid rgba(30,74,87,.22);color:var(--pp);padding-top:8px;min-height:48px}
+.pk-row a svg{width:26px;height:26px;transition:transform .25s}.pk-row a:hover svg{transform:translateX(5px)}
+</style>
+<section class="imp" id="imprints" aria-labelledby="imp-h">
+  @@FRINGE1@@
+  <div class="wrap">
+    <h2 id="imp-h" class="inky">A shelf for every reader</h2>
+    <p class="lede">Six imprints, each planted for a different reader in your home. Every packet leads to the same bookshop.</p>
+    <ul class="pks">
+@@PACKETS@@
+    </ul>
+  </div>
+</section>
+
+<style>
+.garden{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 60%)}
+.garland{position:absolute;top:-1px;left:0;width:100%;height:clamp(96px,12vw,190px);z-index:3;display:block}
+.gscene{position:relative;height:clamp(700px,100vh,980px);overflow:hidden}
+.gsvg{position:absolute;inset:0;width:100%;height:100%}
+.gcard{position:absolute;z-index:6;left:max(4vw,20px);top:clamp(130px,13vw,190px);width:min(390px,34vw);padding:30px 30px 26px;background:var(--paper2) var(--grain);border-radius:3px;box-shadow:0 18px 40px rgba(30,30,10,.22),0 2px 3px rgba(30,30,10,.12);transform:rotate(-1.2deg)}
+.gcard h2{font-size:clamp(34px,3.4vw,50px)}
+.gcard p{margin:.8em 0 0;font-size:17px}
+.waterbtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:52px;padding:0 22px 0 16px;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:700 17px/1 'Fraunces',Georgia,serif;cursor:pointer}
+.waterbtn svg{width:28px;height:24px}
+.waterbtn:hover{background:var(--ink);color:var(--paper2)}
+.waterbtn:disabled{opacity:.55;cursor:default}
+.hint{font-size:14.5px!important;font-style:italic;color:var(--soft)}
+.verse{margin:0;padding:0;max-height:0;overflow:hidden;border-top:1.5px dashed transparent;font-style:italic;font-size:19px;line-height:1.45;color:var(--ink);opacity:0;transition:opacity .8s .5s,max-height .8s,padding .8s,margin .8s,border-color .8s}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-size:14.5px;color:var(--soft)}
+.watered .verse{opacity:1;max-height:220px;margin-top:20px;padding-top:14px;border-color:rgba(30,74,87,.3)}
+.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.42);transition:transform 1.6s cubic-bezier(.25,1.35,.45,1) calc(var(--d) + .3s)}
+.watered .grow{transform:none}
+.bloom{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.2);opacity:0;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+.watered .bloom{transform:none;opacity:1;transition-delay:calc(var(--d) + 1.2s)}
+.bud{transition:opacity .3s}.watered .bud{opacity:0;transition-delay:calc(var(--d) + 1.1s)}
+.can{transform-box:fill-box;transform-origin:75% 85%;transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.watering .can{transform:translate(-107px,-194px) rotate(-30deg)}
+.drops path{opacity:0}
+.watering .drops path{animation:drop .7s linear calc(.7s + var(--k)) 3}
+@keyframes drop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(105px)}}
+.gbee .hov{animation:hov 3.2s ease-in-out infinite}
+.gbee .bwing{transform-origin:0 -8px;animation:flut .06s linear infinite alternate}
+@keyframes hov{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+.bub{position:absolute;z-index:5;transform:translate(-50%,-100%);border:0;background:#FFFBF0;color:#1E4A57;border-radius:20px;padding:0 16px;min-width:56px;min-height:42px;font:800 20px/1 'Fraunces',Georgia,serif;letter-spacing:.12em;box-shadow:0 8px 18px rgba(20,20,10,.22);cursor:pointer}
+.bub::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#FFFBF0;border-bottom:0}
+.bub .say,.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bub[aria-expanded=true]{padding:12px 16px;letter-spacing:0;text-align:left}
+.bub[aria-expanded=true] .dots{display:none}
+.bub[aria-expanded=true] .say{position:static;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;width:max-content;max-width:min(240px,60vw);font:500 15.5px/1.4 'Fraunces',Georgia,serif}
+.bub[hidden]{display:none}
+@media (max-width:1100px){
+ .garden{padding-top:clamp(96px,12vw,190px)}
+ .gcard{position:relative;left:auto;top:auto;width:auto;max-width:620px;margin:0 auto;transform:none}
+ .garden>.gcard{margin-inline:max(18px,calc((100% - 620px)/2))}
+ .gscene{height:min(115vw,720px);margin-top:-30px}
+}
+</style>
+<section class="garden" id="garden" aria-labelledby="gar-h">
+  @@GARLAND@@
+  <div class="gcard">
+    <h2 id="gar-h" class="inky">Planted close to home</h2>
+    <p>Garden Park is a family run press. We make books parents can hand to their kids with confidence: stories for bedtime, devotionals that open gentle conversations about faith, and puzzle books that bring every generation to the same table.</p>
+    <p>Every title follows one rule. Bring families closer.</p>
+    <button class="waterbtn" type="button"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M3,8H17L16,21H4Z" fill="currentColor"/><path d="M16,10L25,4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M23,2L28,1.4L26.6,6Z" fill="currentColor"/><path d="M6,8C6,3 14,3 14,8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Water the garden</span></button>
+    <p class="hint">Or tap a speech bubble to hear from the garden.</p>
+    <blockquote class="verse" aria-live="polite">I have planted, Apollos watered; but God gave the increase.<cite>1 Corinthians 3:6, KJV</cite></blockquote>
+  </div>
+  <div class="gscene">
+    @@GARDEN@@
+    <button class="bub" type="button" data-anchor="a-snail" aria-expanded="false" hidden><span class="dots" aria-hidden="true">•••</span><span class="say"><span class="vh">The snail says: </span>No rush. A devotional a day is how a habit grows.</span></button>
+    <button class="bub" type="button" data-anchor="a-bee" aria-expanded="false" hidden><span class="dots" aria-hidden="true">•••</span><span class="say"><span class="vh">The bee says: </span>Busy hands, sharp minds. That is what the puzzle books are for.</span></button>
+    <button class="bub" type="button" data-anchor="a-bird" aria-expanded="false" hidden><span class="dots" aria-hidden="true">•••</span><span class="say"><span class="vh">The sparrow says: </span>A good story is better the second time. Ask any child at bedtime.</span></button>
+  </div>
+</section>
+<noscript><style>.verse{opacity:1;max-height:none;margin-top:20px}.grow{transform:none}.bloom{opacity:1;transform:none}.bud{opacity:0}.waterbtn{display:none}.hint{display:none}</style></noscript>
+
+<style>
+.shop{position:relative;padding:0}
+.shopgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center;margin-top:clamp(28px,4vw,56px)}
+.shopart{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(40,30,10,.2))}
+.shoptext h2{font-size:clamp(40px,5.2vw,78px)}
+.open{margin:.5em 0 0;font-size:clamp(19px,1.8vw,24px);font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--pp)}
+.shoptext p:not(.open){font-size:18px;max-width:42ch;margin:1em 0 1.6em}
+.shoptext .cta{margin-left:-8px}
+.hedgewrap{position:relative;line-height:0;margin-top:clamp(40px,6vw,90px)}
+.hedge{display:block;width:100%;height:clamp(96px,10vw,170px)}
+@media (max-width:820px){.shopgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="shop" id="bookshop" aria-labelledby="shop-h">
+  @@FRINGE2@@
+  <div class="wrap shopgrid">
+    <div class="shopfig">@@SHOP@@</div>
+    <div class="shoptext">
+      <h2 id="shop-h" class="inky">Bring a book home</h2>
+      <p class="open">Always open.</p>
+      <p>Every Garden Park title, from all six imprints, waits on one shelf in our Amazon bookshop. Find a devotional for the morning, a puzzle book for the table and a story for bedtime.</p>
+      <a class="cta" href="@@AMZ@@" target="_blank" rel="noopener">@@BRUSH@@<span>Visit the bookshop</span>@@ARROW@@</a>
+    </div>
+  </div>
+  <div class="hedgewrap">@@HEDGE@@</div>
+</section>
+</main>
+
+<style>
+.foot{position:relative;background:var(--hd1);color:#F3E8CC;margin-top:-2px;overflow:hidden}
+.foot .wrap{padding-top:clamp(20px,3vw,40px)}
+.ps{margin:0 auto;max-width:34ch;text-align:center;font-style:italic;font-size:clamp(19px,1.9vw,25px);line-height:1.4;font-variation-settings:'SOFT' 100,'WONK' 1}
+.ps cite{display:block;margin-top:10px;font-style:normal;font-size:14.5px;opacity:.75}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:clamp(44px,6vw,80px) auto 0;max-width:980px;text-align:center}
+.cols h3{color:#F3E8CC;font-size:clamp(20px,1.9vw,26px)}
+.cols h3::after{content:"";display:block;width:34px;height:2px;margin:14px auto 12px;background:rgba(243,232,204,.45)}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cols a,.cols li{color:rgba(243,232,204,.86);font:15.5px/1.5 'Fraunces',Georgia,serif;text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer}
+.cols a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.bigword{position:relative;height:clamp(110px,17vw,300px);margin-top:clamp(30px,5vw,60px)}
+.wm>span{display:inline-block}
+.wm{position:absolute;left:0;right:0;bottom:clamp(34px,3.4vw,58px);text-align:center;white-space:nowrap;font-size:12vw;line-height:.8;color:#F3E8CC}
+.fflow{position:absolute;left:0;bottom:0;width:100%;height:clamp(50px,6.4vw,118px)}
+.hogwalk{position:absolute;left:0;bottom:clamp(10px,1.4vw,22px);width:clamp(84px,9vw,150px);animation:walk 46s linear infinite;z-index:2}
+.hogwalk svg{display:block;width:100%;height:auto}
+@keyframes walk{from{transform:translateX(-25vw)}to{transform:translateX(110vw)}}
+.lg{animation:leg .45s ease-in-out infinite alternate}.l-b{animation-direction:alternate-reverse}
+@keyframes leg{to{transform:translateY(-5px)}}
+.copy{margin:0;padding:18px max(5vw,18px) 22px;text-align:center;font-size:14px;color:rgba(243,232,204,.75);background:var(--l1)}
+@media (max-width:620px){.cols{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <blockquote class="ps">One generation shall praise thy works to another, and shall declare thy mighty acts.<cite>Psalm 145:4, KJV</cite></blockquote>
+    <div class="cols">
+      <div><h3>Imprints</h3><ul><li><a href="#vessel">Vessel Books</a></li><li><a href="#originals">Garden Park Originals</a></li><li><a href="#pop-pop">Pop Pop!</a></li><li><a href="#big-little-life">Big Little Life</a></li><li><a href="#w-series">W Series</a></li><li><a href="#prompt-academy">Prompt Academy</a></li></ul></div>
+      <div><h3>Explore</h3><ul><li><a href="#garden">The garden</a></li><li><a href="#bookshop">The bookshop</a></li></ul></div>
+      <div><h3>Garden Park</h3><ul><li><a href="@@AMZ@@" target="_blank" rel="noopener">Shop on Amazon</a></li><li><a href="https://contrarian.apostrophie.org" target="_blank" rel="noopener">Site by Contrarian</a></li><li>An Apostrophie company</li></ul></div>
+    </div>
+  </div>
+  <div class="bigword" aria-hidden="true">
+    <span class="wm"><span>Garden Park</span></span>
+    @@FOOTFLOWERS@@
+    <div class="hogwalk">@@HOG@@</div>
+  </div>
+  <p class="copy">© 2026 Garden Park Publishing. Books that bring families together.</p>
+</footer>
+
+<script>
+{
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const curtain = document.querySelector('.curtain');
+if (curtain && curtain.classList.contains('gate')) {
+  setTimeout(() => { curtain.classList.remove('gate'); try { sessionStorage.setItem('gp-gate', '1'); } catch (e) {} }, root.classList.contains('nogate') ? 0 : 2200);
+}
+
+/* menu */
+const menu = document.getElementById('menu'), menuBtn = document.querySelector('.menu-btn');
+const behind = [document.getElementById('main'), document.querySelector('.foot'), document.querySelector('.bar .mark')];
+function openMenu() {
+  menu.hidden = false;
+  requestAnimationFrame(() => menu.classList.add('open'));
+  menuBtn.setAttribute('aria-expanded', 'true');
+  root.style.overflow = 'hidden';
+  behind.forEach(el => el && (el.inert = true));
+  menu.querySelector('.sign').focus({ preventScroll: true });
+}
+function closeMenu(refocus) {
+  menu.classList.remove('open');
+  menu.hidden = true;
+  menuBtn.setAttribute('aria-expanded', 'false');
+  root.style.overflow = '';
+  behind.forEach(el => el && (el.inert = false));
+  if (refocus) menuBtn.focus();
+}
+menuBtn.addEventListener('click', openMenu);
+menu.querySelector('.close').addEventListener('click', () => closeMenu(true));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
+addEventListener('keydown', e => {
+  if (menu.hidden) return;
+  if (e.key === 'Escape') closeMenu(true);
+  if (e.key === 'Tab') {
+    const f = [...menu.querySelectorAll('a,button')];
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* parallax in the hero */
+const hero = document.querySelector('.hero');
+const layers = [...hero.querySelectorAll('[data-depth]')];
+if (!reduce) {
+  let mx = 0, my = 0, tx = 0, ty = 0, inView = true;
+  const fine = matchMedia('(pointer:fine)').matches;
+  if (fine) hero.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; }).observe(hero);
+  const frame = () => {
+    if (inView) {
+      tx += (mx - tx) * .05; ty += (my - ty) * .05;
+      const y = scrollY;
+      for (const el of layers) {
+        const d = +el.dataset.depth;
+        el.style.transform = `translate3d(${(-tx * (d + .06) * 40).toFixed(1)}px,${(y * d - ty * (d + .06) * 16).toFixed(1)}px,0)`;
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+/* speech bubbles placed on the creatures */
+const scene = document.querySelector('.gscene');
+const bubs = [...scene.querySelectorAll('.bub')];
+function placeBubbles() {
+  const r = scene.getBoundingClientRect();
+  bubs.forEach(b => {
+    const a = document.getElementById(b.dataset.anchor);
+    const q = a ? a.getBoundingClientRect() : null;
+    if (!q || (q.width === 0 && q.height === 0)) { b.hidden = true; return; }
+    const x = q.left + q.width / 2 - r.left, y = q.top + q.height / 2 - r.top;
+    b.hidden = !(x > 40 && x < r.width - 40 && y > 40);
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+  });
+}
+const sceneObs = new ResizeObserver(placeBubbles); sceneObs.observe(scene);
+addEventListener('load', placeBubbles);
+bubs.forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  bubs.forEach(o => o.setAttribute('aria-expanded', 'false'));
+  b.setAttribute('aria-expanded', open);
+}));
+
+/* footer name fills the width */
+const wm = document.querySelector('.wm');
+function fitName() {
+  wm.style.fontSize = '100px';
+  const w = wm.firstElementChild.offsetWidth, target = wm.parentElement.clientWidth * .94;
+  if (w) wm.style.fontSize = Math.min(300, 100 * target / w).toFixed(1) + 'px';
+}
+fitName();
+new ResizeObserver(fitName).observe(wm.parentElement);
+if (document.fonts) document.fonts.ready.then(fitName);
+
+/* water the garden */
+const garden = document.getElementById('garden'), waterBtn = garden.querySelector('.waterbtn');
+waterBtn.addEventListener('click', () => {
+  if (reduce) { garden.classList.add('watered'); waterBtn.querySelector('span').textContent = 'Watered'; return; }
+  garden.classList.remove('watered');
+  garden.classList.add('watering');
+  waterBtn.disabled = true;
+  setTimeout(() => garden.classList.add('watered'), 1300);
+  setTimeout(() => { garden.classList.remove('watering'); waterBtn.disabled = false; waterBtn.querySelector('span').textContent = 'Water again'; }, 3000);
+});
+}
+</script>
+</body>
+</html>
