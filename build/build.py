@@ -227,7 +227,32 @@ def star_g():
     return ('<g id="st"><path class="trim" d="M0,-9Q1.3,-1.3 9,0Q1.3,1.3 0,9Q-1.3,1.3 -9,0Q-1.3,-1.3 0,-9Z"/></g>')
 
 
+def dab_pattern(pid, size, cols, count, seed, rmin, rmax):
+    rr = random.Random(seed)
+    els = []
+    for _ in range(count):
+        x, y = rr.uniform(0, size), rr.uniform(0, size)
+        r = rr.uniform(rmin, rmax)
+        c = rr.choice(cols)
+        for dx in (0, -size, size):
+            for dy in (0, -size, size):
+                if 0 - r < x + dx < size + r and 0 - r < y + dy < size + r:
+                    els.append(f'<ellipse fill="{c}" cx="{n(x + dx)}" cy="{n(y + dy)}" rx="{n(r)}" ry="{n(r*.72)}" transform="rotate({rr.randint(-50, 50)} {n(x + dx)} {n(y + dy)})"/>')
+    return f'<pattern id="{pid}" width="{size}" height="{size}" patternUnits="userSpaceOnUse">{"".join(els)}</pattern>'
+
+
+PATTERNS = "".join([
+    dab_pattern("dabL1", 90, ["#A9C292", "#BCD1A2", "#93B07F", "#CADBB0"], 34, 1, 3.5, 8),
+    dab_pattern("dabL2", 130, ["#9DB98A", "#B4CB9A", "#C7D8AC"], 40, 2, 4.5, 11),
+    dab_pattern("dabL3", 70, ["#B9CFA0", "#D4E2B8", "#A6C190"], 30, 3, 3, 6.5),
+    dab_pattern("dabD1", 100, ["#3A5A3C", "#2F4D33", "#4A6B48"], 34, 4, 4, 9),
+    dab_pattern("dabD2", 140, ["#365538", "#2C4930", "#43633F"], 40, 5, 5, 12),
+    dab_pattern("dabM1", 110, ["#668A5C", "#5A7E54", "#759A68"], 38, 6, 4, 10),
+])
+
+
 DEFS = "".join([
+    PATTERNS,
     '<filter id="paint" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">'
     '<feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="w"/>'
     '<feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>'
@@ -369,51 +394,10 @@ def far_trees(seed, w=1600, h=300, gap=True, cls="far", haze=True, blossom=0.0):
     return f'<svg class="{cls}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g filter="url(#paint)">{"".join(out)}</g>{haze_svg}</svg>'
 
 
-TULIPS = {
-    "red": ("#B92F2A", "#EE6450", "#F59A84"),
-    "yellow": ("#C98E1E", "#F2C14E", "#FAE29A"),
-    "pink": ("#B44A72", "#E2769B", "#F7B9CC"),
-    "purple": ("#553F8E", "#8467C0", "#B7A4E2"),
-    "white": ("#CFC3A8", "#F6F0E2", "#FFFFFF"),
-    "orange": ("#BC5E22", "#EC8C3A", "#F8BE80"),
-}
-
-
 def cub(p0, p1, p2, p3, t):
     u = 1 - t
     return (u**3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t**3 * p3[0],
             u**3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t**3 * p3[1])
-
-
-def tulip_river(near0, near1, far0, far1, fy, col, side, ny=548):
-    """A Keukenhof style band of tulips sweeping from the foreground to the plaza."""
-    c3, c1, c2 = TULIPS[col]
-    bend = -170 if side < 0 else 170
-
-    def edge(nx, fx):
-        return ((nx, ny), (nx + (fx - nx) * .12, 430), (fx + bend, fy + 92), (fx, fy))
-
-    A, B = edge(near0, far0), edge(near1, far1)
-    d = (f"M{n(A[0][0])},{n(A[0][1])}C{n(A[1][0])},{n(A[1][1])} {n(A[2][0])},{n(A[2][1])} {n(A[3][0])},{n(A[3][1])}"
-         f"L{n(B[3][0])},{n(B[3][1])}C{n(B[2][0])},{n(B[2][1])} {n(B[1][0])},{n(B[1][1])} {n(B[0][0])},{n(B[0][1])}Z")
-    out = [f'<path fill="{c3}" d="{d}"/>']
-    samples = [(t / 300, cub(*A, t / 300), cub(*B, t / 300)) for t in range(301)]
-    level, k = ny - 4, 0
-    for t, pa, pb in samples:
-        y = (pa[1] + pb[1]) / 2
-        if y > level:
-            continue
-        persp = max(0.0, min(1.0, (y - 20) / 520))
-        width = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
-        bw = 9 + 15 * persp
-        nb = max(2, int(width / bw))
-        sx, sy = (pb[0] - pa[0]) / nb, (pb[1] - pa[1]) / nb
-        amp = 1.6 + 5.5 * persp
-        row = f"M{n(pa[0])},{n(pa[1])}" + "".join(f"q{n(sx/2)},{n(sy/2 - amp)} {n(sx)},{n(sy)}" for _ in range(nb))
-        out.append(f'<path fill="none" stroke="{c1 if k % 2 else c2}" stroke-width="{n(1.6 + 5.4*persp)}" stroke-linecap="round" d="{row}"/>')
-        level = y - (3.6 + 13 * persp)
-        k += 1
-    return "".join(out)
 
 
 def blossom(x, base, size, pal):
@@ -431,87 +415,8 @@ def blossom(x, base, size, pal):
     return "".join(s)
 
 
-def bandstand(x, base, sc):
-    cols = "".join(f'<rect class="trim" x="{c-2.4}" y="-50" width="4.8" height="50"/>' for c in (-36, -22, -7, 7, 22, 36))
-    return (f'<g transform="translate({x} {base}) scale({sc})">'
-            '<ellipse cx="0" cy="4" rx="58" ry="10" fill="#1b2a1a" opacity=".2"/>'
-            '<path class="stone" d="M-50,0H50L46,8H-46Z"/><rect class="stone2" x="-50" y="-4" width="100" height="5"/>'
-            f'{cols}<path class="s-trim" stroke-width="1.6" d="M-40,-16H40M-40,-12H40"/>'
-            '<path class="roof" d="M-54,-48Q-30,-60 -16,-80Q-6,-92 0,-104Q6,-92 16,-80Q30,-60 54,-48Z"/>'
-            '<path class="roof2" d="M0,-104Q6,-92 16,-80Q30,-60 54,-48H20Q16,-74 0,-104Z"/>'
-            '<rect class="trim" x="-56" y="-50" width="112" height="5"/><circle class="trim" cx="0" cy="-108" r="4"/></g>')
-
-
-def cone(x, base, sc):
-    return (f'<ellipse cx="{n(x)}" cy="{n(base)}" rx="{n(18*sc)}" ry="{n(4*sc)}" fill="#1b2a1a" opacity=".22"/>'
-            f'<path class="tc" d="M{n(x-9*sc)},{n(base-12*sc)}H{n(x+9*sc)}L{n(x+7*sc)},{n(base)}H{n(x-7*sc)}Z"/>'
-            f'<path class="l2" d="M{n(x)},{n(base-62*sc)}C{n(x+14*sc)},{n(base-40*sc)} {n(x+18*sc)},{n(base-20*sc)} {n(x+13*sc)},{n(base-12*sc)}H{n(x-13*sc)}C{n(x-18*sc)},{n(base-20*sc)} {n(x-14*sc)},{n(base-40*sc)} {n(x)},{n(base-62*sc)}Z"/>'
-            f'<path class="l3" d="M{n(x)},{n(base-58*sc)}C{n(x-8*sc)},{n(base-40*sc)} {n(x-11*sc)},{n(base-24*sc)} {n(x-9*sc)},{n(base-15*sc)}H{n(x-2*sc)}C{n(x-3*sc)},{n(base-30*sc)} {n(x-1*sc)},{n(base-46*sc)} {n(x)},{n(base-58*sc)}Z"/>')
-
-
-def fountain():
-    return ('<g transform="translate(800 150) scale(1.4)">'
-            '<ellipse cx="0" cy="2" rx="98" ry="20" fill="#1b2a1a" opacity=".18"/>'
-            '<ellipse class="stone2" cx="0" cy="0" rx="92" ry="18"/><ellipse class="stone" cx="0" cy="-4" rx="92" ry="17"/>'
-            '<ellipse class="water" cx="0" cy="-4" rx="82" ry="12"/><ellipse class="water2" cx="-26" cy="-6" rx="30" ry="3.6"/>'
-            '<path class="stone" d="M-8,-6C-6,-20 -10,-30 -12,-40H12C10,-30 6,-20 8,-6Z"/><path class="stone2" d="M3,-6C5,-20 8,-30 10,-40H12C10,-30 6,-20 8,-6Z"/>'
-            '<ellipse class="stone" cx="0" cy="-42" rx="38" ry="8"/><ellipse class="water" cx="0" cy="-43" rx="32" ry="5"/>'
-            '<path class="stone" d="M-5,-44C-4,-52 -6,-58 -7,-64H7C6,-58 4,-52 5,-44Z"/>'
-            '<ellipse class="stone" cx="0" cy="-65" rx="16" ry="4"/><circle class="stone" cx="0" cy="-72" r="4"/>'
-            '<g class="jets"><path d="M0,-76Q-14,-96 -26,-46M0,-76Q14,-96 26,-46M0,-76Q-4,-98 -10,-62M0,-76Q4,-98 10,-62"/>'
-            '<path d="M-30,-42Q-56,-50 -62,-10M30,-42Q56,-50 62,-10M-20,-42Q-40,-46 -46,-12M20,-42Q40,-46 46,-12"/></g>'
-            '<g class="ripple"><ellipse cx="-50" cy="-6" rx="10" ry="2"/><ellipse cx="54" cy="-8" rx="9" ry="2"/></g></g>')
-
-
-def park_svg(seed, w=1600, h=520, cls="lawn"):
-    rr = random.Random(seed)
-    top = "M-20,40C260,20 560,34 820,26C1080,18 1340,32 1620,22L1620,560L-20,560Z"
-    s = [f'<path class="g1" d="{top}"/>']
-    s.append('<linearGradient id="lawnhz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2)" stop-opacity=".38"/><stop offset="1" style="stop-color:var(--sky2)" stop-opacity="0"/></linearGradient>'
-             '<rect x="-20" y="18" width="1640" height="120" fill="url(#lawnhz)"/>')
-    # clipped hedge closing the garden at the back
-    s.append('<path class="l2" d="M-20,64C200,56 500,62 690,60V78C500,80 200,74 -20,80Z"/><path class="l2" d="M910,60C1100,62 1400,56 1620,62V80C1400,74 1100,80 910,78Z"/>'
-             '<path class="l3" d="M-20,64C200,56 500,62 690,60V66C500,68 200,62 -20,70Z" opacity=".8"/><path class="l3" d="M910,60C1100,62 1400,56 1620,62V68C1400,64 1100,68 910,66Z" opacity=".8"/>')
-    # blossom trees in the distance, a bandstand on the right
-    pink, pale = ("#E596AE", "#F4BED0", "#FFF2F5"), ("#F0D4DC", "#FFF4F6", "#E596AE")
-    for (x, b, sz, pal) in [(300, 82, 96, pink), (470, 72, 80, pale), (1110, 72, 84, pink), (1330, 84, 100, pale), (90, 230, 190, pink), (1520, 240, 200, pink)]:
-        s.append(blossom(x, b, sz, pal))
-    s.append(bandstand(1222, 92, .95))
-    # tulip rivers
-    left = [(-380, -220, 250, 296, 118, "red"), (-170, -10, 316, 364, 130, "yellow"), (40, 200, 384, 436, 142, "pink"),
-            (250, 400, 456, 508, 154, "purple"), (450, 590, 528, 590, 166, "white")]
-    right_cols = ["orange", "pink", "yellow", "red", "purple"]
-    for k, (a0, a1, f0, f1, fy, col) in enumerate(left):
-        s.append(tulip_river(a0, a1, f0, f1, fy, col, -1))
-        s.append(tulip_river(1600 - a0, 1600 - a1, 1600 - f0, 1600 - f1, fy, right_cols[k], 1))
-    # main path and the fountain plaza
-    s.append('<path class="gv" d="M640,560C690,420 760,260 772,178L828,178C840,260 910,420 960,560Z"/>'
-             '<path class="s-l2" stroke-width="5" d="M640,556C690,420 760,260 772,180M960,556C910,420 840,260 828,180"/>')
-    s.append('<ellipse class="gv" cx="800" cy="152" rx="214" ry="44"/><ellipse class="gv2" cx="800" cy="150" rx="214" ry="44" opacity=".25"/>')
-    ring = []
-    for _ in range(170):
-        a = rr.uniform(0, 2 * math.pi)
-        rad_ = rr.uniform(.72, .96)
-        x, y = 800 + math.cos(a) * 176 * rad_, 152 + math.sin(a) * 36 * rad_
-        c = rr.choice(["#E2769B", "#F7B9CC", "#EE6450", "#F2C14E", "#FFFFFF", "#B7A4E2"])
-        ring.append(f'<ellipse fill="{c}" cx="{n(x)}" cy="{n(y)}" rx="{n(2.4 + (y-110)*.04)}" ry="{n(1.8 + (y-110)*.03)}"/>')
-    s.append('<ellipse class="l2" cx="800" cy="152" rx="182" ry="38"/>' + "".join(ring) + '<ellipse class="gv" cx="800" cy="152" rx="124" ry="25"/>')
-    s.append(fountain())
-    # topiary cones along the path
-    for (y, sc) in [(250, .9), (340, 1.15), (460, 1.45)]:
-        t = (y - 178) / (560 - 178)
-        lx = 772 - (772 - 640) * t ** 1.4 - 34 * sc
-        rx_ = 828 + (960 - 828) * t ** 1.4 + 34 * sc
-        s.append(cone(lx, y, sc) + cone(rx_, y, sc))
-    return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'
-            f'<g filter="url(#paint)">{"".join(s)}</g></svg>')
-
-
-# ---------------------------------------------------------------- hero pieces
 def sky_svg():
-    day = (f'<circle class="sun" cx="1390" cy="250" r="150" opacity=".22"/><circle class="sun" cx="1390" cy="250" r="96"/>'
-           f'<circle fill="#fff" cx="1366" cy="226" r="52" opacity=".25"/>'
-           f'{use("cl1", 240, 210, 0, 1.3)}{use("cl2", 560, 120, 0, 1.1)}{use("cl1", 980, 300, 0, .9)}{use("cl2", 1370, 360, 0, 1.2)}{use("cl2", 80, 420, 0, .8)}')
+    day = (f'{use("cl1", 240, 210, 0, 1.3)}{use("cl2", 560, 120, 0, 1.1)}{use("cl1", 980, 300, 0, .9)}{use("cl2", 1370, 360, 0, 1.2)}{use("cl2", 80, 420, 0, .8)}')
     return f'<svg class="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g filter="url(#paint)">{day}</g></svg>'
 
 
@@ -525,64 +430,6 @@ def window(x, y, w=28, h=38, shutters=True):
           f'<path stroke="#fff" stroke-opacity=".28" stroke-width="5" d="M{x+4},{y+h-6}L{x+w-6},{y+6}"/>'
           f'<rect class="trim" x="{x-6}" y="{y+h+2}" width="{w+12}" height="4"/>')
     return s
-
-
-def house_svg():
-    s = ['<svg class="house" viewBox="0 0 640 440" aria-hidden="true"><g filter="url(#paint)">']
-    s.append('<ellipse cx="320" cy="384" rx="300" ry="20" fill="#1b2a1a" opacity=".22"/>')
-    # chimneys
-    s.append('<rect class="brick" x="118" y="104" width="22" height="44"/><rect class="trim" x="114" y="100" width="30" height="7"/>'
-             '<rect class="brick" x="500" y="104" width="22" height="44"/><rect class="trim" x="496" y="100" width="30" height="7"/>')
-    # wings
-    for x0 in (86, 420):
-        s.append(f'<rect class="brick" x="{x0}" y="178" width="134" height="182"/><rect fill="url(#bricks)" x="{x0}" y="178" width="134" height="182"/>')
-    s.append('<polygon class="roof" points="72,184 104,136 222,136 222,184"/><polygon class="roof" points="418,184 418,136 536,136 568,184"/>')
-    s.append('<polygon class="roof2" points="72,184 104,136 120,136 92,184"/>')
-    s.append('<rect class="trim" x="78" y="180" width="146" height="8"/><rect class="trim" x="416" y="180" width="146" height="8"/>')
-    # centre block
-    s.append('<rect class="brick" x="214" y="118" width="212" height="242"/><rect fill="url(#bricks)" x="214" y="118" width="212" height="242"/>')
-    s.append('<polygon class="roof" points="202,126 244,62 396,62 438,126"/><polygon class="roof2" points="202,126 244,62 262,62 224,126"/>')
-    s.append('<polygon class="trim" points="242,126 320,78 398,126"/><polygon class="roof2" points="258,121 320,90 382,121"/>')
-    s.append('<path class="trim" d="M302,121a18,18 0 0 1 36,0Z"/><path class="glass" d="M306,121a14,14 0 0 1 28,0Z"/>')
-    s.append('<rect class="trim" x="206" y="122" width="228" height="9"/>')
-    s.append('<rect fill="#000" opacity=".12" x="214" y="131" width="212" height="7"/><rect fill="#000" opacity=".12" x="86" y="188" width="134" height="6"/><rect fill="#000" opacity=".12" x="420" y="188" width="134" height="6"/>')
-    # windows
-    for x in (236, 306, 376):
-        s.append(window(x - 0, 150))
-    for x in (236, 376):
-        s.append(window(x, 236))
-    for x in (112, 168, 446, 502):
-        s.append(window(x, 206, 26, 34))
-        s.append(window(x, 280, 26, 34))
-    # door and portico
-    s.append('<rect class="trim" x="286" y="270" width="68" height="84"/>'
-             '<rect class="roof" x="302" y="288" width="36" height="66"/>'
-             '<path class="s-roof2" d="M320,290V352" stroke-width="2"/>'
-             '<path class="glass" d="M304,286a16,14 0 0 1 32,0Z"/>'
-             '<rect class="trim" x="288" y="272" width="7" height="82"/><rect class="trim" x="345" y="272" width="7" height="82"/>'
-             '<polygon class="trim" points="280,274 320,248 360,274"/><polygon class="roof2" points="292,270 320,254 348,270"/>')
-    s.append('<rect class="stone" x="86" y="352" width="468" height="10"/>'
-             '<rect class="stone" x="290" y="354" width="60" height="8"/><rect class="stone2" x="282" y="362" width="76" height="8"/><rect class="stone" x="274" y="370" width="92" height="8"/>')
-    # lanterns
-    for x in (276, 364):
-        s.append(f'<rect class="roof" x="{x-4}" y="292" width="8" height="12"/><circle class="glass" cx="{x}" cy="300" r="3"/>')
-    # shade on right
-    s.append('<rect fill="#000" opacity=".09" x="420" y="188" width="134" height="164"/><rect fill="#000" opacity=".06" x="360" y="138" width="66" height="214"/>')
-    # trees flanking door
-    for tx in (252, 388):
-        s.append(f'<rect class="bark" x="{tx-4}" y="306" width="9" height="66"/>'
-                 f'<circle class="l1" cx="{tx}" cy="300" r="38"/><circle class="l2" cx="{tx-18}" cy="306" r="26"/><circle class="l2" cx="{tx+18}" cy="304" r="26"/>'
-                 f'<circle class="l2" cx="{tx}" cy="278" r="26"/><circle class="l3" cx="{tx-10}" cy="282" r="16"/><circle class="l3" cx="{tx+14}" cy="296" r="13"/>'
-                 f'<circle class="l4" cx="{tx-14}" cy="276" r="7"/>')
-    # bushes along the base
-    rr = random.Random(9)
-    for x in list(range(96, 236, 26)) + list(range(410, 560, 26)):
-        r = rr.uniform(14, 20)
-        s.append(f'<ellipse class="l2" cx="{x}" cy="{n(366 - r*.3)}" rx="{n(r*1.2)}" ry="{n(r)}"/><ellipse class="l3" cx="{x-4}" cy="{n(360 - r*.5)}" rx="{n(r*.7)}" ry="{n(r*.45)}"/>')
-        if rr.random() < .5:
-            s.append(use(rr.choice(["roP", "roW"]), x + rr.uniform(-6, 6), 352 + rr.uniform(-6, 6), 0, .34))
-    s.append("</g></svg>")
-    return "".join(s)
 
 
 def robin_body(sleep_cls=True):
@@ -601,20 +448,6 @@ def robin_body(sleep_cls=True):
         '<circle fill="#1B1410" cx="130" cy="124" r="8"/><circle fill="#fff" cx="127" cy="121" r="2.6"/>'
         '<path stroke="#4A3527" stroke-width="4" stroke-linecap="round" fill="none" d="M170,276L166,322M194,276L196,322M154,324L180,322M184,324L208,322"/>'
     )
-
-
-def robin_svg():
-    rr = random.Random(21)
-    vine = ['<path class="s-l2" stroke-width="4" d="M150,560C110,520 230,500 200,450C170,400 110,420 140,370C160,340 220,350 230,322"/>']
-    for (x, y) in [(150, 540), (186, 500), (204, 456), (170, 412), (130, 392), (150, 360), (200, 344)]:
-        vine.append(clump(rr, x, y, 4, 40, ("lfB", "lfC", "lfA"), (.35, .6)))
-    vine.append(use("roP", 124, 470, 20, 1.15) + use("roP", 222, 404, 60, 1.0) + use("roW", 168, 532, 10, 1.05) + use("roP", 116, 380, 40, .8))
-    return ('<svg class="robin" viewBox="0 0 380 560" aria-hidden="true"><g filter="url(#paint)">'
-            '<ellipse cx="180" cy="556" rx="90" ry="10" fill="#1b2a1a" opacity=".25"/>'
-            '<path class="wood" d="M124,328L180,302L236,328L236,560L124,560Z"/><rect class="wood2" x="204" y="316" width="32" height="244" opacity=".6"/>'
-            '<path class="s-wood2" stroke-width="2" d="M146,340V550M168,330V556M190,336V520" opacity=".5"/>'
-            '<path class="wood3" d="M124,328L180,302L188,306L132,332Z"/>'
-            + "".join(vine) + robin_body() + '</g></svg>')
 
 
 def wisteria_svg(seed, cls):
@@ -644,27 +477,6 @@ def wisteria_svg(seed, cls):
     for (x, y) in rr.sample(spots, 7):
         s.append(use(rr.choice(["rc2", "rc3"]), x + 12, y + 6, rr.uniform(-6, 6), rr.uniform(.8, 1.1)))
     s.append("</g></svg>")
-    return "".join(s)
-
-
-def curtain_svg(seed, cls):
-    rr = random.Random(seed)
-    s = [f'<svg class="{cls}" viewBox="0 0 900 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">']
-    edge = []
-    for k in range(0, 21):
-        y = k * 50
-        edge.append(f"{n(780 + rr.uniform(-30, 30))},{y}")
-    s.append(f'<polygon class="l1" points="0,0 {" ".join(edge)} 0,1000"/>')
-    for y in range(-40, 1040, 46):
-        for x in range(-40, 800, 66):
-            s.append(use(rr.choice(["lfA", "lfE", "lfB", "lfA"]), x + rr.uniform(-20, 20), y + rr.uniform(-18, 18), rr.uniform(0, 360), rr.uniform(.8, 1.3)))
-    for y in range(-30, 1040, 34):
-        s.append(use(rr.choice(["lfA", "lfB", "lfC"]), 770 + rr.uniform(-20, 20), y, rr.uniform(-50, 50), rr.uniform(.9, 1.4)))
-    for _ in range(26):
-        s.append(use(rr.choice(["roP", "roP", "roW", "roA"]), rr.uniform(40, 820), rr.uniform(0, 1000), rr.uniform(0, 90), rr.uniform(1, 1.7)))
-    for _ in range(8):
-        s.append(use(rr.choice(["rc1", "rc2"]), rr.uniform(60, 760), rr.uniform(-20, 900), rr.uniform(-6, 6), rr.uniform(1, 1.3)))
-    s.append("</svg>")
     return "".join(s)
 
 
@@ -1120,6 +932,539 @@ def hedgehog_svg():
             '<circle fill="#B8946A" cx="152" cy="60" r="6"/></g></svg>')
 
 
+# ---------------------------------------------------------------- the Eden hero: the house on the open book
+BR, BR2, BRB = "#B65C3E", "#9A4A30", "#C0684A"
+RF, RF2 = "#3B3431", "#27211F"
+TR, TR2 = "#EFE5CF", "#D6C9AD"
+SH, GLS = "#25292C", "#3C5661"
+PAGE, PLINE, COVER, COVER2 = "#FDFAF1", "#1F4254", "#1E4A57", "#143642"
+VAL = (600, 614)          # the valley of the open book, where the pages meet
+CPW, CPH = 1200, 840      # centerpiece viewBox
+
+
+def win6(x, y, w=24, h=38, shut=False):
+    s = ""
+    if shut:
+        s += f'<rect fill="{SH}" x="{x-12}" y="{y-1}" width="9" height="{h+2}"/><rect fill="{SH}" x="{x+w+3}" y="{y-1}" width="9" height="{h+2}"/>'
+    s += (f'<rect fill="{TR}" x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}"/><rect fill="{GLS}" x="{x}" y="{y}" width="{w}" height="{h}"/>'
+          f'<path stroke="{TR}" stroke-width="1.5" fill="none" d="M{n(x+w/3)},{y}V{y+h}M{n(x+2*w/3)},{y}V{y+h}M{x},{n(y+h/2)}H{x+w}"/>'
+          f'<path stroke="#fff" stroke-opacity=".2" stroke-width="4" d="M{x+3},{y+h-5}L{x+w-5},{y+5}"/>'
+          f'<rect fill="{TR}" x="{x-5}" y="{y+h+2}" width="{w+10}" height="4"/>')
+    return s
+
+
+def dormer(cx, y):
+    return (f'<path fill="{RF2}" d="M{cx-19},{y+46}V{y+8}L{cx},{y-10}L{cx+19},{y+8}V{y+46}Z"/>'
+            f'<rect fill="{TR}" x="{cx-15}" y="{y+6}" width="30" height="38"/><rect fill="{GLS}" x="{cx-10}" y="{y+11}" width="20" height="28"/>'
+            f'<path stroke="{TR}" stroke-width="1.4" fill="none" d="M{cx},{y+11}V{y+39}M{cx-10},{y+25}H{cx+10}"/>'
+            f'<path fill="{RF}" d="M{cx-24},{y+10}L{cx},{y-14}L{cx+24},{y+10}L{cx+19},{y+10}L{cx},{y-7}L{cx-19},{y+10}Z"/>'
+            f'<path fill="none" stroke="{TR}" stroke-width="2.6" stroke-linejoin="round" d="M{cx-18},{y+8}L{cx},{y-7}L{cx+18},{y+8}"/>'
+            f'<rect fill="{TR}" x="{cx-17}" y="{y+43}" width="34" height="4"/>')
+
+
+def dentils(x, y, w, step=6):
+    return "".join(f'<rect fill="{TR2}" x="{x + k*step}" y="{y}" width="3.4" height="4"/>' for k in range(int(w // step)))
+
+
+def shrub(x, y, r, rr):
+    return (f'<ellipse fill="#2E5733" cx="{n(x)}" cy="{n(y)}" rx="{n(r*1.15)}" ry="{n(r)}"/>'
+            f'<ellipse fill="#3F6E40" cx="{n(x - r*.2)}" cy="{n(y - r*.25)}" rx="{n(r*.8)}" ry="{n(r*.62)}"/>'
+            f'<ellipse fill="#5E8D50" cx="{n(x - r*.38)}" cy="{n(y - r*.45)}" rx="{n(r*.32)}" ry="{n(r*.22)}"/>')
+
+
+def house_photo():
+    """The house, drawn as a flat storybook elevation. Local box 680 x 400, ground at y 386."""
+    rr = random.Random(77)
+    s = ['<ellipse cx="340" cy="390" rx="338" ry="12" fill="#1b2a1a" opacity=".22"/>']
+    # centre block
+    s.append(f'<rect fill="{BR}" x="196" y="140" width="288" height="248"/><rect fill="url(#bricks2)" x="196" y="140" width="288" height="248"/>')
+    s.append(f'<path fill="{RF}" d="M182,146L234,88H446L498,146Z"/><path fill="{RF2}" d="M182,146L234,88H254L206,146Z" opacity=".85"/>'
+             f'<path fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2" d="M196,132H484M210,116H470M224,100H456"/>')
+    s.append(f'<rect fill="{TR}" x="186" y="140" width="308" height="9"/>' + dentils(190, 149, 300))
+    # central bay with pediment and fanlight
+    s.append(f'<rect fill="{BRB}" x="290" y="146" width="100" height="242"/><rect fill="url(#bricks2)" x="290" y="146" width="100" height="242"/>'
+             f'<rect fill="#000" opacity=".06" x="386" y="146" width="4" height="242"/>')
+    s.append(f'<path fill="{TR}" d="M272,151L340,90L408,151Z"/><path fill="{BRB}" d="M290,146L340,102L390,146Z"/><path fill="url(#bricks2)" d="M290,146L340,102L390,146Z"/>'
+             + dentils(292, 146, 96) +
+             f'<path fill="{TR}" d="M317,145a23,23 0 0 1 46,0Z"/><path fill="{GLS}" d="M322,145a18,18 0 0 1 36,0Z"/>'
+             f'<path stroke="{TR}" stroke-width="1.4" fill="none" d="M340,145V127M340,145L328,132M340,145L352,132"/>')
+    # second floor
+    for x in (214, 252, 404, 442):
+        s.append(win6(x, 168))
+    s.append(f'<path fill="{TR}" d="M305,218V182H318V172a22,22 0 0 1 44,0V182H375V218Z"/>'
+             f'<path fill="{GLS}" d="M326,214V173a14,14 0 0 1 28,0V214Z"/><rect fill="{GLS}" x="310" y="186" width="11" height="28"/><rect fill="{GLS}" x="359" y="186" width="11" height="28"/>'
+             f'<path stroke="{TR}" stroke-width="1.5" fill="none" d="M340,159V214M326,187H354M326,200H354M310,200H321M359,200H370"/>'
+             f'<rect fill="{TR}" x="301" y="216" width="78" height="5"/>')
+    # first floor of the centre block
+    for x in (214, 442):
+        s.append(win6(x, 268, 24, 46))
+    # wings with dormers
+    for x0 in (40, 482):
+        s.append(f'<rect fill="{BR}" x="{x0}" y="250" width="158" height="138"/><rect fill="url(#bricks2)" x="{x0}" y="250" width="158" height="138"/>')
+    s.append(f'<path fill="{RF}" d="M26,255L62,180H200V255Z"/><path fill="{RF}" d="M654,255L618,180H480V255Z"/>'
+             f'<path fill="{RF2}" d="M26,255L62,180H80L46,255Z" opacity=".85"/><path fill="#fff" opacity=".06" d="M654,255L618,180H600L634,255Z"/>')
+    s.append(f'<rect fill="{TR}" x="30" y="250" width="172" height="8"/><rect fill="{TR}" x="478" y="250" width="172" height="8"/>')
+    for cx in (96, 156, 524, 584):
+        s.append(dormer(cx, 192))
+    for x in (70, 142, 510, 582):
+        s.append(win6(x, 292, 28, 48, shut=True))
+    s.append('<rect fill="#000" opacity=".09" x="482" y="258" width="158" height="130"/><rect fill="#000" opacity=".05" x="390" y="150" width="94" height="238"/>'
+             '<rect fill="#000" opacity=".14" x="196" y="149" width="288" height="6"/>')
+    # entrance
+    s.append(f'<rect fill="{TR}" x="311" y="270" width="58" height="64"/><path fill="{TR}" d="M302,275L340,245L378,275Z"/><path fill="{TR2}" d="M314,271L340,252L366,271Z"/>'
+             f'<path fill="{TR2}" d="M323,288a17,17 0 0 1 34,0Z"/><path fill="{GLS}" d="M327,288a13,13 0 0 1 26,0Z"/>'
+             f'<rect fill="{GLS}" x="319" y="290" width="8" height="44"/><rect fill="{GLS}" x="353" y="290" width="8" height="44"/>'
+             f'<rect fill="{SH}" x="330" y="290" width="20" height="44"/><path stroke="#454c51" stroke-width="1.2" fill="none" d="M333,294h14v16h-14zM333,314h14v16h-14z"/><circle fill="#C9A96A" cx="347" cy="314" r="1.3"/>')
+    for x in (300, 380):
+        s.append(f'<rect fill="{SH}" x="{x-4}" y="284" width="8" height="13" rx="1.5"/><rect fill="#F2D58A" x="{x-2}" y="287" width="4" height="7"/><path stroke="{SH}" stroke-width="1.6" d="M{x},284V279"/>')
+    # landing, balustrade, steps and railings
+    s.append(f'<rect fill="{BR2}" x="292" y="334" width="96" height="6"/><rect fill="{TR}" x="292" y="332" width="96" height="3"/>')
+    for x0, x1 in ((292, 316), (364, 388)):
+        s.append(f'<rect fill="{TR}" x="{x0}" y="317" width="{x1-x0}" height="3"/>' + "".join(f'<rect fill="{TR}" x="{x}" y="320" width="1.6" height="12"/>' for x in range(x0 + 2, x1, 4)))
+    for x in (299, 381):
+        s.append(f'<path fill="{TR}" d="M{x-5},332h10l-2,-6h-6Z"/><circle fill="#3E6E40" cx="{x}" cy="322" r="5"/><circle fill="#4F7F46" cx="{x}" cy="313" r="4"/><circle fill="#5E8D50" cx="{x}" cy="306" r="3"/>')
+    for i in range(7):
+        y = 340 + i * 7
+        w = 46 + i * 3.4
+        s.append(f'<rect fill="{BR}" x="{n(340 - w/2)}" y="{y}" width="{n(w)}" height="7"/><rect fill="#D9876A" x="{n(340 - w/2)}" y="{y}" width="{n(w)}" height="1.6"/>')
+    for sx in (-1, 1):
+        x_top, x_bot = 340 + sx * 24, 340 + sx * 34
+        s.append(f'<path stroke="{TR}" stroke-width="2.6" stroke-linecap="round" d="M{x_top},318L{x_bot},366"/>')
+        for t in frange(.12, .95, .11):
+            bx, by = x_top + (x_bot - x_top) * t, 318 + 48 * t
+            s.append(f'<rect fill="{TR}" x="{n(bx - .8)}" y="{n(by)}" width="1.6" height="{n(340 + t*48 - by + 4)}"/>')
+        s.append(f'<rect fill="{TR}" x="{x_bot-4}" y="362" width="8" height="26"/><rect fill="{TR}" x="{x_bot-5.5}" y="358" width="11" height="5"/>')
+    # mulch bed and shrubs
+    s.append('<path fill="#3A2A20" d="M14,392C60,372 260,372 300,380L300,392ZM380,380C420,372 620,372 666,392L380,392Z"/>')
+    for (x, y, r) in [(40, 374, 18), (70, 370, 21), (104, 372, 19), (136, 368, 22), (172, 372, 20), (210, 370, 22), (258, 366, 26),
+                      (422, 366, 26), (470, 370, 22), (508, 372, 20), (544, 368, 22), (578, 372, 19), (612, 370, 21), (642, 374, 18)]:
+        s.append(shrub(x, y, r, rr))
+    return "".join(s)
+
+
+def crape(x, base, pinks, seed):
+    rr = random.Random(seed)
+    s = []
+    for dx in (-12, -5, 3, 10):
+        s.append(f'<path fill="none" stroke="#CDBEA3" stroke-width="3.4" stroke-linecap="round" d="M{n(x + dx*.35)},{base}C{n(x + dx*.7)},{base-30} {n(x + dx*1.5)},{base-62} {n(x + dx*2.3)},{base-92}"/>'
+                 f'<path fill="none" stroke="#E6DAC4" stroke-width="1.2" stroke-linecap="round" d="M{n(x + dx*.35 - 1)},{base-4}C{n(x + dx*.7 - 1)},{base-30} {n(x + dx*1.5 - 1)},{base-62} {n(x + dx*2.3 - 1)},{base-90}"/>')
+    for _ in range(15):
+        s.append(f'<circle fill="{rr.choice(["#2F5A33", "#3A6838", "#2A5130"])}" cx="{n(x + rr.uniform(-48, 48))}" cy="{n(base - 126 + rr.uniform(-30, 30))}" r="{n(rr.uniform(17, 27))}"/>')
+    for _ in range(10):
+        s.append(f'<circle fill="#4C7C45" cx="{n(x + rr.uniform(-40, 30))}" cy="{n(base - 136 + rr.uniform(-26, 18))}" r="{n(rr.uniform(9, 15))}"/>')
+    for _ in range(6):
+        s.append(f'<circle fill="#6D9B58" cx="{n(x + rr.uniform(-36, 20))}" cy="{n(base - 146 + rr.uniform(-18, 10))}" r="{n(rr.uniform(4, 7))}"/>')
+    for _ in range(pinks):
+        px, py = x + rr.uniform(-46, 46), base - 126 + rr.uniform(-34, 26)
+        s.append(f'<circle fill="#E59BC5" cx="{n(px)}" cy="{n(py)}" r="{n(rr.uniform(3.4, 5.6))}"/><circle fill="#F6C9E0" cx="{n(px - 1.2)}" cy="{n(py - 1.2)}" r="{n(rr.uniform(1.4, 2.4))}"/>')
+    return "".join(s)
+
+
+def lamp_post(x, base):
+    return (f'<rect fill="{SH}" x="{x-2.4}" y="{base-96}" width="4.8" height="96"/><path fill="{SH}" d="M{x-7},{base}h14l-2,-12h-10Z"/>'
+            f'<path fill="{SH}" d="M{x-9},{base-96}h18l-4,-4h-10Z"/><path fill="#F4DFA6" d="M{x-7},{base-100}L{x-9},{base-122}H{x+9}L{x+7},{base-100}Z"/>'
+            f'<path stroke="{SH}" stroke-width="1.6" fill="none" d="M{x-7},{base-100}L{x-9},{base-122}H{x+9}L{x+7},{base-100}ZM{x},{base-100}V{base-122}"/>'
+            f'<path fill="{SH}" d="M{x-12},{base-122}L{x},{base-132}L{x+12},{base-122}Z"/><circle fill="{SH}" cx="{x}" cy="{base-135}" r="2.6"/>')
+
+
+def page_lines(side):
+    """Stacked page edges of one half of the open book, like the logo. side 1 = right, -1 = left."""
+    def X(x):
+        return n(600 + side * (x - 600))
+    lines = []
+    for k in range(7):
+        a = (604, 616 + k * 13)
+        c1, c2, m = (632, 598 + k * 10.5), (724, 588 + k * 10), (842, 589 + k * 10)
+        c3, c4, e = (966, 590 + k * 10), (1078, 591 + k * 10.2), (1120 + k * 4, 597 + k * 10.8)
+        lines.append(f"M{X(a[0])},{n(a[1])}C{X(c1[0])},{n(c1[1])} {X(c2[0])},{n(c2[1])} {X(m[0])},{n(m[1])}C{X(c3[0])},{n(c3[1])} {X(c4[0])},{n(c4[1])} {X(e[0])},{n(e[1])}")
+    top, bot = lines[0], lines[-1]
+    # fill between top and bottom line: top forward, then the outer edge, then bottom backward (approximate with a polygon of samples)
+    def sample(k):
+        pts = []
+        a = (604, 616 + k * 13)
+        seg1 = (a, (632, 598 + k * 10.5), (724, 588 + k * 10), (842, 589 + k * 10))
+        seg2 = ((842, 589 + k * 10), (966, 590 + k * 10), (1078, 591 + k * 10.2), (1120 + k * 4, 597 + k * 10.8))
+        for seg in (seg1, seg2):
+            for t in frange(0, 1, .1):
+                pts.append(cub(*seg, t))
+        return pts
+    t_pts, b_pts = sample(0), sample(6)
+    poly = " ".join(f"{X(x)},{n(y)}" for x, y in t_pts + b_pts[::-1])
+    out = [f'<polygon fill="{PAGE}" points="{poly}"/>']
+    # cover under the pages
+    cov = sample(6)
+    cpoly = " ".join(f"{X(x)},{n(y)}" for x, y in cov) + f" {X(1158)},{n(cov[-1][1] - 2)} {X(1160)},{n(cov[-1][1] + 9)} " + " ".join(f"{X(x + (4 if x > 1100 else 0))},{n(y + 10)}" for x, y in cov[::-1])
+    out.append(f'<polygon fill="{COVER}" points="{cpoly}"/>')
+    for k, d in enumerate(lines):
+        out.append(f'<path fill="none" stroke="{PLINE}" stroke-width="{3 if k in (0, 6) else 2.2}" stroke-linecap="round" d="{d}"/>')
+    out.append(f'<path fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" d="M{X(660)},598C{X(760)},592 {X(900)},592 {X(1060)},594"/>')
+    return "".join(out)
+
+
+def book_lawn(side):
+    def X(x):
+        return n(600 + side * (x - 600))
+    pts = []
+    for seg in (((604, 616), (632, 598), (724, 588), (842, 589)), ((842, 589), (966, 590), (1078, 591), (1120, 597))):
+        for t in frange(0, 1, .1):
+            pts.append(cub(*seg, t))
+    edge = " ".join(f"{X(x)},{n(y)}" for x, y in pts)
+    back = f"{X(1116)},574 {X(1040)},566 {X(900)},560 {X(760)},556 {X(640)},552 {X(604)},552"
+    grass = []
+    rr = random.Random(5 + side)
+    for _ in range(40):
+        x = rr.uniform(630, 1100)
+        y = 560 + (x - 600) * .01 + rr.uniform(0, 26)
+        grass.append(f'<path stroke="#8CBD5E" stroke-width="1.6" stroke-linecap="round" d="M{X(x)},{n(y)}l{n(side*rr.uniform(-2, 2))},-5"/>')
+    return (f'<polygon fill="#7DB451" points="{edge} {back}"/>'
+            f'<polygon fill="#9CCB68" opacity=".8" points="{X(620)},556 {X(760)},560 {X(900)},564 {X(1040)},570 {X(1112)},578 {X(1112)},584 {X(1040)},578 {X(900)},572 {X(760)},568 {X(620)},566"/>'
+            f'<path fill="none" stroke="#3F7A2E" stroke-width="6" d="M{" L".join(f"{X(x)},{n(y - 2)}" for x, y in pts)}"/>'
+            + "".join(grass))
+
+
+def sprigs(side, seed):
+    """Garden spilling out of the outer edge of one page. In the closed book these are what peeks out."""
+    rr = random.Random(seed)
+    def X(x):
+        return 600 + side * (x - 600)
+    s = []
+    for (x, y, a, sc) in [(1118, 598, -40, .7), (1124, 604, -8, .8), (1128, 612, 20, .75), (1116, 594, -70, .6), (1130, 622, 46, .6), (1110, 600, -100, .5)]:
+        s.append(use(rr.choice(["lfA", "lfB", "lfC"]), X(x), y, a if side > 0 else 180 - a, sc))
+    s.append(use("rc2", X(1138), 618, side * -10, .8))
+    s.append(use("rc3", X(1112), 622, side * 6, .7))
+    s.append(f'<path class="s-l2" stroke-width="2" d="M{n(X(1112))},600Q{n(X(1132))},580 {n(X(1150))},566"/>' + use("dsW", X(1150), 566, 20, .6))
+    s.append(use("roP", X(1146), 604, 30, .95) + use("roW", X(1128), 590, 10, .7) + use("roA", X(1160), 618, 60, .62))
+    s.append(use("lv2", X(1104), 600, side * 18, .55))
+    return "".join(s)
+
+
+def book_flowers(side, seed):
+    """Low flowers and climbing vines growing on one page and down its edge."""
+    rr = random.Random(seed)
+    def X(x):
+        return 600 + side * (x - 600)
+    s = []
+    for x in frange(960, 1100, 14):
+        y = 590 + (x - 960) * .03
+        if rr.random() < .7:
+            s.append(use(rr.choice(["lfB", "lfC", "lfA"]), X(x), y, -90 + rr.uniform(-60, 60), rr.uniform(.32, .5)))
+        if rr.random() < .45:
+            s.append(use(rr.choice(["dsW", "dsP", "dsB", "roP", "roW"]), X(x), y - rr.uniform(4, 16), rr.uniform(0, 90), rr.uniform(.4, .62)))
+    for _ in range(3):
+        s.append(use(rr.choice(["lv1", "lv2", "lv3"]), X(rr.uniform(1000, 1090)), 592, side * rr.uniform(-12, 12), rr.uniform(.45, .6)))
+    # a vine trailing down the stacked pages at the outer end
+    vx = 1108
+    s.append(f'<path class="s-l2" stroke-width="1.8" d="M{n(X(vx))},598C{n(X(vx - 8))},620 {n(X(vx + 10))},634 {n(X(vx - 4))},660"/>')
+    for t in (606, 622, 640, 656):
+        s.append(use(rr.choice(["lfB", "lfC"]), X(vx + rr.uniform(-6, 6)), t, side * rr.uniform(20, 160), .26))
+    s.append(use("roP", X(vx - 2), 636, 0, .42))
+    return "".join(s)
+
+
+def river():
+    rr = random.Random(9)
+    streams = []
+    for (ex, cx) in [(300, 470), (480, 560), (720, 640), (900, 730)]:
+        d = f"M600,784C{cx},796 {ex + (cx - ex)*.3},814 {ex},850"
+        streams.append(f'<path d="{d}" class="stream"/><path d="{d}" class="streamhl"/>')
+    flecks = "".join(f'<path class="fleck" style="--k:{n(rr.uniform(0, 1.6))}s" d="M{n(600 + rr.uniform(-4, 4))},{n(700 + rr.uniform(0, 40))}v{n(rr.uniform(8, 16))}"/>' for _ in range(8))
+    return ('<g class="river">'
+            '<path class="fall" d="M590,690C588,720 586,748 580,776H620C614,748 612,720 610,690Z" fill="url(#waterfall)"/>'
+            f'<g class="falllines">{flecks}</g>'
+            '<ellipse class="pool" cx="600" cy="784" rx="80" ry="16" fill="#8FC3D2"/><ellipse class="pool" cx="590" cy="781" rx="40" ry="5" fill="#D8EEF2"/>'
+            f'<g class="streams">{"".join(streams)}</g>'
+            '<g class="mist"><circle cx="584" cy="776" r="9"/><circle cx="604" cy="774" r="11"/><circle cx="620" cy="778" r="8"/></g></g>')
+
+
+def centerpiece_svg():
+    s = [f'<svg class="cpsvg" viewBox="0 0 {CPW} {CPH}" aria-hidden="true" overflow="visible"><defs>'
+         '<pattern id="bricks2" width="14" height="6" patternUnits="userSpaceOnUse"><path d="M0,5.6H14M0,2.6H14M3.5,0V2.6M10.5,3V5.6" style="stroke:#8E4128" stroke-width=".8" opacity=".5" fill="none"/></pattern>'
+         '<linearGradient id="waterfall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE8EE"/><stop offset="1" stop-color="#8FC3D2"/></linearGradient>'
+         '<filter id="softshadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>'
+         '</defs><g filter="url(#paint)">']
+    s.append('<g class="bshadow"><ellipse cx="600" cy="712" rx="560" ry="34" fill="#1b2a1a" opacity=".2"/><ellipse cx="600" cy="706" rx="470" ry="20" fill="#1b2a1a" opacity=".16"/></g>')
+    s.append(river())
+    s.append(f'<g class="rh"><g>{page_lines(1)}</g><g class="lawn">{book_lawn(1)}</g><g class="pf">{book_flowers(1, 42)}</g><g class="sprigR">{sprigs(1, 52)}</g></g>')
+    s.append(f'<g class="lh"><g>{page_lines(-1)}</g><g class="lawn">{book_lawn(-1)}</g><g class="pf">{book_flowers(-1, 41)}</g><g class="sprigL">{sprigs(-1, 51)}</g></g>')
+    s.append(f'<path class="notch" fill="{COVER}" d="M590,688L600,704L610,688Z"/>')
+    s.append(f'<g class="pu house"><g transform="translate(260 188)">{house_photo()}</g></g>')
+    s.append(f'<g class="pu tree cm1"><g transform="translate(260 188)">{crape(252, 386, 5, 3)}</g></g>')
+    s.append(f'<g class="pu tree cm2"><g transform="translate(260 188)">{crape(428, 386, 18, 4)}</g></g>')
+    s.append(f'<g class="pu lamp">{lamp_post(938, 576)}<g transform="translate(918 417) scale(.12)">{robin_body()}</g></g>')
+    s.append(f'<g class="seam">{seam_sprigs()}</g>')
+    # the spine and shadows of the closed, upright book; only seen before it opens
+    s.append(f'<g class="spine"><ellipse cx="610" cy="650" rx="170" ry="14" fill="#1b2a1a" opacity=".2" filter="url(#softshadow)"/>'
+             f'<path fill="#1b2a1a" opacity=".12" filter="url(#softshadow)" d="M706,96L730,110L736,600L712,610Z"/>'
+             f'<path fill="{COVER}" d="M494,588C494,632 540,654 600,654C660,654 706,632 706,588C682,602 642,608 600,608C558,608 518,602 494,588Z"/>'
+             f'<path fill="#fff" opacity=".16" d="M512,604C540,628 600,636 640,632C600,630 552,622 512,604Z"/></g>')
+    s.append("</g></svg>")
+    return "".join(s)
+
+def rabbit(x, y, s=1.0):
+    return (f'<g transform="translate({x} {y}) scale({n2(s)})"><ellipse cx="0" cy="14" rx="18" ry="4" fill="#1b2a1a" opacity=".18"/>'
+            '<ellipse fill="#A88E74" cx="2" cy="2" rx="15" ry="12"/><circle fill="#A88E74" cx="-11" cy="-8" r="8"/>'
+            '<ellipse fill="#A88E74" cx="-14" cy="-22" rx="3" ry="10" transform="rotate(-12 -14 -22)"/><ellipse fill="#A88E74" cx="-8" cy="-22" rx="3" ry="10" transform="rotate(10 -8 -22)"/>'
+            '<ellipse fill="#E8C6C0" cx="-8" cy="-22" rx="1.2" ry="6" transform="rotate(10 -8 -22)"/>'
+            '<circle fill="#F4EEE4" cx="16" cy="2" r="4"/><circle fill="#2a1e17" cx="-14" cy="-9" r="1.4"/></g>')
+
+
+def eden_border():
+    """Front border for the Eden hero, with a gap in the middle where the river runs out."""
+    rr = random.Random(23)
+    w, h = 1600, 300
+    back, mounds, flowers = [], [], []
+
+    def prof(x):
+        d = abs(x - w / 2)
+        if d < 150:
+            return 30
+        return min(240, 40 + (d - 150) * .5)
+
+    x = -30
+    while x < w + 30:
+        hgt = prof(x) * rr.uniform(.8, 1.1)
+        if hgt > 90:
+            kd = rr.choice(["fx", "hh", "lv", "al", "lv"])
+            base = h - 24
+            if kd == "fx":
+                back.append(use("fx", x, base, rr.uniform(-6, 6), hgt / 210))
+            elif kd == "hh":
+                back.append(use(rr.choice(["hhP", "hhW", "hhA"]), x, base, rr.uniform(-5, 5), hgt / 250))
+            elif kd == "lv":
+                for _ in range(rr.randint(4, 6)):
+                    back.append(use(rr.choice(["lv1", "lv2", "lv3"]), x + rr.uniform(-14, 14), base, rr.uniform(-14, 14), hgt / 120 * rr.uniform(.75, 1)))
+            else:
+                for _ in range(2):
+                    xx = x + rr.uniform(-12, 12)
+                    top = base - hgt * rr.uniform(.8, 1)
+                    back.append(f'<path class="s-l2" stroke-width="2.4" d="M{n(xx)},{base}Q{n(xx + rr.uniform(-8, 8))},{n((base + top)/2)} {n(xx)},{n(top)}"/>' + use("al", xx, top, 0, rr.uniform(.8, 1.05)))
+        x += rr.uniform(26, 48)
+    x = -40
+    while x < w + 40:
+        p = prof(x)
+        top = h - 24 - p * .5
+        for _ in range(rr.randint(6, 10) if p > 60 else 2):
+            mounds.append(use(rr.choice(["lfA", "lfB", "lfE"]), x + rr.uniform(-26, 26), rr.uniform(top, h - 6) + 18, rr.uniform(-170, -10), rr.uniform(.55, 1.0) * (1 if p > 60 else .45)))
+        if p > 60 and rr.random() < .8:
+            flowers.append(use(rr.choice(["roP", "roP", "roW", "roA"]), x + rr.uniform(-18, 18), top + rr.uniform(6, 40), rr.uniform(0, 70), rr.uniform(.8, 1.25)))
+        if rr.random() < .5:
+            flowers.append(use(rr.choice(["dsW", "dsB", "dsP"]), x + rr.uniform(-26, 26), top + rr.uniform(16, 50), rr.uniform(0, 60), rr.uniform(.55, .85)))
+        x += rr.uniform(40, 62)
+    ground = f'<path class="l1" d="M-40,{h-22}H{w/2 - 120}C{w/2 - 60},{h-14} {w/2 + 60},{h-14} {w/2 + 120},{h-22}H{w+40}V{h+20}H-40Z"/>'
+    return (f'<svg class="front" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+            f'<g filter="url(#paint)">{"".join(back)}{"".join(mounds)}{"".join(flowers)}{ground}</g></svg>')
+
+
+# ---------------------------------------------------------------- the intimate garden around the book
+LEAVES = ["#5E7F58", "#6F8F63", "#4F7050", "#7F9C6E", "#8EAA7A"]
+LEAVES_DARK = ["#3E5E3E", "#47684A", "#355336", "#56764F"]
+LIGHT = ["#B9CC9A", "#CBD9AA", "#DCE5BE"]
+
+
+def dabs(rr, cx, cy, rx, ry, count, cols, rmin, rmax, squash=.78):
+    out = []
+    for _ in range(count):
+        a = rr.uniform(0, 2 * math.pi)
+        d = math.sqrt(rr.random())
+        x, y = cx + math.cos(a) * rx * d, cy + math.sin(a) * ry * d
+        r = rr.uniform(rmin, rmax)
+        out.append(f'<ellipse fill="{rr.choice(cols)}" cx="{n(x)}" cy="{n(y)}" rx="{n(r)}" ry="{n(r*squash)}" transform="rotate({rr.randint(-40, 40)} {n(x)} {n(y)})"/>')
+    return "".join(out)
+
+
+def blob_path(rr, cx, cy, rx, ry, k=30, jitter=.12, scallop=.05):
+    pts = []
+    for i in range(k):
+        a = 2 * math.pi * i / k
+        r = 1 + rr.uniform(-jitter, jitter) + (scallop if i % 2 else -scallop)
+        pts.append((cx + math.cos(a) * rx * r, cy + math.sin(a) * ry * r))
+    def mid(p, q):
+        return ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+    m0 = mid(pts[-1], pts[0])
+    d = f"M{n(m0[0])},{n(m0[1])}"
+    for i in range(k):
+        p, m = pts[i], mid(pts[i], pts[(i + 1) % k])
+        d += f"Q{n(p[0])},{n(p[1])} {n(m[0])},{n(m[1])}"
+    return d + "Z"
+
+
+FOLIAGE = {
+    "dark": ("#3F5F42", "dabM1", "dabD2"),
+    "mid": ("#5F8158", "dabL2", "dabD1"),
+    "light": ("#88A679", "dabL1", "dabM1"),
+    "pale": ("#A7BF94", "dabL3", "dabL2"),
+}
+
+
+def foliage(rr, cx, cy, rx, ry, tone="mid"):
+    base, lightpat, darkpat = FOLIAGE[tone]
+    return (f'<path fill="{base}" d="{blob_path(rr, cx, cy, rx, ry)}"/>'
+            f'<path fill="url(#{darkpat})" opacity=".75" d="{blob_path(rr, cx + rx*.05, cy + ry*.22, rx*.9, ry*.72)}"/>'
+            f'<path fill="url(#{lightpat})" opacity=".9" d="{blob_path(rr, cx - rx*.16, cy - ry*.2, rx*.66, ry*.58)}"/>')
+
+
+def blooms(rr, cx, cy, rx, ry, count, cols, rmin, rmax):
+    out = []
+    for _ in range(count):
+        a = rr.uniform(0, 2 * math.pi)
+        d = math.sqrt(rr.random())
+        x, y = cx + math.cos(a) * rx * d, cy + math.sin(a) * ry * d
+        r = rr.uniform(rmin, rmax)
+        c1, c2 = rr.choice(cols)
+        out.append(f'<circle fill="{c1}" cx="{n(x)}" cy="{n(y)}" r="{n(r)}"/><circle fill="{c2}" cx="{n(x - r*.25)}" cy="{n(y - r*.3)}" r="{n(r*.55)}"/>')
+    return "".join(out)
+
+
+SOFT_FLOWERS = [("#E7AFC0", "#F6D5DE"), ("#F6F0E4", "#FFFFFF"), ("#D9879E", "#EFB7C6"), ("#F3D9C4", "#FBEBDD")]
+
+
+def rotunda(x, base, sc):
+    cols = "".join(f'<rect fill="#F4F0E6" x="{c-3}" y="-58" width="6" height="58"/>' for c in (-30, -15, 0, 15, 30))
+    return (f'<g transform="translate({x} {base}) scale({sc})"><rect fill="#E8E2D2" x="-44" y="-6" width="88" height="8"/>'
+            f'<rect fill="#D9D1BE" x="-40" y="-60" width="80" height="58" opacity=".5"/>{cols}'
+            '<rect fill="#F4F0E6" x="-44" y="-68" width="88" height="10"/><path fill="#ECE6D8" d="M-36,-68C-36,-96 36,-96 36,-68Z"/>'
+            '<path fill="#fff" opacity=".5" d="M-28,-70C-26,-88 -6,-92 2,-91C-10,-86 -20,-80 -22,-70Z"/></g>')
+
+
+def garden_back():
+    rr = random.Random(301)
+    s = ['<svg class="gback" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+         '<defs><radialGradient id="lightgap" cx="800" cy="300" r="640" gradientUnits="userSpaceOnUse">'
+         '<stop offset="0" stop-color="#FBF6E2"/><stop offset=".4" stop-color="#EFF1D8"/><stop offset=".72" stop-color="#CBD8B2"/><stop offset="1" stop-color="#A3BA90"/></radialGradient>'
+         '<filter id="dof" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>'
+         '<rect width="1600" height="1000" fill="url(#lightgap)"/><g filter="url(#dof)">']
+    # far, pale masses close to the light
+    for (cx, cy, rx, ry) in [(520, 330, 150, 120), (1080, 330, 150, 120), (640, 520, 140, 80), (960, 520, 140, 80), (420, 470, 120, 90), (1180, 470, 120, 90)]:
+        s.append(foliage(rr, cx, cy, rx, ry, "pale"))
+    s.append(rotunda(420, 642, .9))
+    # nearer walls of green on both sides and the top corners
+    for (cx, cy, rx, ry, tone) in [(330, 320, 220, 180, "light"), (1270, 320, 220, 180, "light"), (440, 110, 220, 110, "pale"), (1160, 110, 220, 110, "pale"),
+                                   (150, 220, 230, 210, "mid"), (1450, 220, 230, 210, "mid"), (230, 560, 220, 120, "mid"), (1370, 560, 220, 120, "mid"),
+                                   (40, 120, 280, 260, "dark"), (1560, 120, 280, 260, "dark"), (20, 520, 200, 300, "dark"), (1580, 520, 200, 300, "dark"),
+                                   (40, 800, 160, 200, "dark"), (1560, 800, 160, 200, "dark")]:
+        s.append(foliage(rr, cx, cy, rx, ry, tone))
+    # distant flowering shrubs on a soft lawn
+    s.append('<path fill="#A9C38C" d="M-20,640C300,622 600,630 800,634C1000,630 1300,622 1620,640V1000H-20Z"/>')
+    for (cx, cy, rx, ry) in [(260, 640, 230, 62), (630, 652, 140, 40), (970, 652, 140, 40), (1340, 640, 230, 62)]:
+        s.append(foliage(rr, cx, cy, rx, ry, "light"))
+        s.append(blooms(rr, cx, cy - 10, rx * .85, ry * .6, int(rx / 5), SOFT_FLOWERS, 3, 6))
+    s.append("</g></svg>")
+    return "".join(s)
+
+def old_trunk(x, side, seed):
+    """A big old garden tree near the edge: the trunk disappears into its own canopy."""
+    rr = random.Random(seed)
+    sx = side
+    d = (f"M{x - 48*sx},1000C{x - 40*sx},820 {x - 30*sx},560 {x - 30*sx},380C{x - 30*sx},300 {x - 26*sx},220 {x - 20*sx},150"
+         f"L{x + 18*sx},150C{x + 22*sx},230 {x + 30*sx},300 {x + 32*sx},380C{x + 34*sx},560 {x + 42*sx},820 {x + 52*sx},1000Z")
+    s = [f'<path fill="none" stroke="#4E3D30" stroke-width="20" stroke-linecap="round" d="M{x + 20*sx},420C{x + 70*sx},360 {x + 120*sx},320 {x + 190*sx},280"/>',
+         f'<path fill="none" stroke="#4E3D30" stroke-width="12" stroke-linecap="round" d="M{x - 10*sx},330C{x - 50*sx},280 {x - 70*sx},230 {x - 90*sx},190"/>',
+         f'<path fill="#5A4636" d="{d}"/>',
+         f'<path fill="none" stroke="#7A634F" stroke-width="5" stroke-linecap="round" d="M{x - 18*sx},990C{x - 14*sx},800 {x - 8*sx},560 {x - 8*sx},300" opacity=".7"/>',
+         f'<path fill="none" stroke="#3E3026" stroke-width="5" stroke-linecap="round" d="M{x + 26*sx},990C{x + 22*sx},800 {x + 20*sx},560 {x + 22*sx},320" opacity=".6"/>']
+    for _ in range(9):
+        y = rr.uniform(460, 960)
+        s.append(f'<path fill="none" stroke="#3E3026" stroke-width="2" stroke-linecap="round" d="M{n(x - 26*sx + rr.uniform(-6, 6))},{n(y)}q{n(sx*rr.uniform(8, 18))},{n(rr.uniform(-6, 6))} {n(sx*rr.uniform(20, 40))},{n(rr.uniform(-4, 4))}" opacity=".55"/>')
+    # its canopy, dark underneath and catching light on top
+    s.append(foliage(rr, x + 40 * sx, 180, 250, 190, "dark") + foliage(rr, x + 190 * sx, 270, 170, 110, "mid") + foliage(rr, x + 70 * sx, 110, 170, 90, "mid")
+             + foliage(rr, x + 150 * sx, 200, 110, 70, "light"))
+    s.append(foliage(rr, x - 10 * sx, 940, 80, 90, "dark"))
+    return "".join(s)
+
+def bench(x, base, sc):
+    slats = "".join(f'<rect fill="#9A6A42" x="-70" y="{-44 + k*10}" width="140" height="7" rx="2"/>' for k in range(3))
+    return (f'<g transform="translate({x} {base}) scale({sc})"><ellipse cx="0" cy="4" rx="84" ry="8" fill="#1b2a1a" opacity=".2"/>'
+            f'<path stroke="#3B3430" stroke-width="5" fill="none" d="M-62,0V-30M62,0V-30M-56,-2L-50,-22M56,-2L50,-22"/>{slats}'
+            '<rect fill="#A8774C" x="-74" y="-22" width="148" height="9" rx="2"/><rect fill="#8A5C38" x="-74" y="-14" width="148" height="4"/>'
+            '<path stroke="#3B3430" stroke-width="4" fill="none" d="M-72,-22C-80,-30 -78,-40 -70,-40M72,-22C80,-30 78,-40 70,-40"/></g>')
+
+
+def rose_bush(rr, cx, cy, rx, ry, rose_ids, n_roses):
+    s = [foliage(rr, cx, cy, rx, ry, "mid"), foliage(rr, cx - rx*.1, cy - ry*.25, rx*.7, ry*.55, "light")]
+    for _ in range(n_roses):
+        a = rr.uniform(0, 2 * math.pi)
+        d = math.sqrt(rr.random())
+        x, y = cx + math.cos(a) * rx * d * .9, cy + math.sin(a) * ry * d * .8 - ry * .12
+        s.append(use(rr.choice(rose_ids), x, y, rr.uniform(0, 90), rr.uniform(.45, .85)))
+    for _ in range(n_roses):
+        a = rr.uniform(0, 2 * math.pi)
+        d = math.sqrt(rr.random())
+        x, y = cx + math.cos(a) * rx * d * .95, cy + math.sin(a) * ry * d * .9
+        s.append(f'<ellipse fill="{rr.choice(["#C8486A", "#E7A3B6", "#F4EBDD"])}" cx="{n(x)}" cy="{n(y)}" rx="2.8" ry="4" transform="rotate({rr.randint(-30, 30)} {n(x)} {n(y)})"/>')
+    return "".join(s)
+
+def garden_mid():
+    rr = random.Random(302)
+    s = ['<svg class="gmid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g filter="url(#paint)">']
+    # lawn with dappled light
+    s.append('<g class="glawn"><path fill="#86AD62" d="M-20,672C300,654 600,662 800,668C1000,662 1300,654 1620,672V1000H-20Z"/>')
+    for _ in range(26):
+        x, y = rr.uniform(0, 1600), rr.uniform(690, 980)
+        sc = .5 + (y - 660) / 500
+        s.append(f'<ellipse fill="#B4D083" opacity=".55" cx="{n(x)}" cy="{n(y)}" rx="{n(rr.uniform(30, 80)*sc)}" ry="{n(rr.uniform(6, 14)*sc)}"/>')
+    for _ in range(14):
+        x, y = rr.uniform(0, 1600), rr.uniform(700, 980)
+        s.append(f'<ellipse fill="#6A9449" opacity=".45" cx="{n(x)}" cy="{n(y)}" rx="{n(rr.uniform(40, 110))}" ry="{n(rr.uniform(8, 16))}"/>')
+    # a soft path winding away on the left
+    s.append('<path fill="#E5DABC" d="M-20,1000C120,900 300,820 400,760C460,724 500,700 560,684L586,688C540,704 500,728 450,770C350,850 210,930 120,1000Z"/>'
+             '<path fill="#F3EBD3" opacity=".7" d="M60,990C180,900 320,820 420,762C470,734 510,712 560,694L566,696C520,716 480,740 432,772C330,840 200,920 100,990Z"/></g>')
+    # old trees framing the garden
+    s.append(f'<g class="trL">{old_trunk(120, 1, 11)}</g><g class="trR">{old_trunk(1480, -1, 12)}</g>')
+    # rose bushes and flowering shrubs either side
+    s.append('<g class="bu" style="--d:0s">' + use("fx", 300, 700, -4, 1.2) + use("fx", 340, 706, 6, 1.0) + rose_bush(rr, 300, 720, 210, 110, ["roP", "roP", "roW", "roA"], 34) + '</g>')
+    s.append('<g class="bu" style="--d:.15s">' + use("fx", 1290, 704, 4, 1.15) + use("fx", 1250, 708, -6, .95) + rose_bush(rr, 1300, 724, 220, 116, ["roW", "roP", "roA", "roW"], 34) + '</g>')
+    s.append('<g class="bu" style="--d:.3s">' + rose_bush(rr, 520, 770, 110, 60, ["roA", "roW"], 12) + '</g>')
+    s.append('<g class="bu" style="--d:.4s">' + rose_bush(rr, 1080, 774, 110, 60, ["roP", "roW"], 12) + '</g>')
+    s.append('<g class="gextra">' + bench(1390, 806, .9) + rabbit(560, 846, 1.1) + rabbit(1040, 852, 1.0) + '</g>')
+    s.append("</g></svg>")
+    return "".join(s)
+
+
+def bough(side, seed):
+    """Overhanging leaves and climbing roses from the top corners."""
+    rr = random.Random(seed)
+    s = [f'<svg class="bough" viewBox="0 0 640 620" aria-hidden="true"><g filter="url(#paint)">']
+    s.append('<path fill="none" stroke="#4E3D30" stroke-width="18" stroke-linecap="round" d="M-30,30C120,40 260,70 400,40C470,26 540,40 640,16"/>'
+             '<path fill="none" stroke="#4E3D30" stroke-width="9" stroke-linecap="round" d="M140,46C170,120 150,220 200,300M330,60C360,110 350,170 380,220"/>')
+    for (cx, cy, rx, ry, tone) in [(70, 50, 170, 100, "dark"), (260, 60, 170, 70, "mid"), (470, 30, 170, 50, "mid"), (40, 230, 100, 170, "mid"),
+                                   (190, 230, 80, 90, "light"), (380, 160, 70, 60, "light"), (140, 60, 120, 50, "light")]:
+        s.append(foliage(rr, cx, cy, rx, ry, tone))
+    for (x, y, k) in [(40, 150, 6), (120, 130, 5), (210, 120, 6), (300, 100, 4), (190, 300, 4), (60, 340, 5), (380, 220, 3), (480, 70, 3)]:
+        for _ in range(k):
+            s.append(use(rr.choice(["roP", "roP", "roW", "roA"]), x + rr.uniform(-30, 30), y + rr.uniform(-24, 24), rr.uniform(0, 90), rr.uniform(.45, .8)))
+    for x in (30, 90, 170, 250, 350, 430):
+        L = rr.uniform(120, 260)
+        s.append(f'<path fill="none" stroke="#4F7050" stroke-width="1.6" d="M{x},60C{x + 10},{60 + L*.4} {x - 10},{60 + L*.7} {x + 4},{60 + L}"/>')
+        for t in frange(.2, 1, .16):
+            s.append(use(rr.choice(["lfB", "lfC"]), x + rr.uniform(-6, 6), 60 + L * t, rr.uniform(40, 140), .2))
+        s.append(use("roW", x + 4, 60 + L, 0, .38))
+    s.append("</g></svg>")
+    return "".join(s)
+
+def seam_sprigs():
+    """Leaves and flowers poking out between the pages of the closed, upright book: along both page edges and the middle."""
+    rr = random.Random(404)
+    s = []
+    for side in (-1, 1):
+        y = 150 + (0 if side > 0 else 40)
+        while y < 540:
+            ex = 600 + side * (652 - 600 + (y - 60) / 530 * 44)
+            out_a = 0 if side > 0 else 180
+            s.append(use(rr.choice(["lfB", "lfC", "lfA"]), ex - side * 8, y, out_a + side * rr.uniform(-28, 18), rr.uniform(.32, .44)))
+            s.append(use(rr.choice(["lfB", "lfC"]), ex - side * 8, y + 6, out_a + side * rr.uniform(20, 40), rr.uniform(.24, .32)))
+            pick = rr.random()
+            if pick < .4:
+                s.append(use(rr.choice(["roP", "roW", "roA"]), ex + side * rr.uniform(16, 24), y + rr.uniform(-4, 4), rr.uniform(0, 90), rr.uniform(.42, .52)))
+            elif pick < .7:
+                s.append(use(rr.choice(["dsW", "dsP"]), ex + side * rr.uniform(18, 26), y - 4, rr.uniform(0, 60), .4))
+            else:
+                s.append(use("lv2", ex - side * 6, y + 4, side * rr.uniform(60, 80), .44))
+            y += rr.uniform(78, 110)
+    for y in (230, 380, 500):
+        s.append(use(rr.choice(["dsW", "roW"]), 600, y, rr.uniform(0, 60), .3))
+    return "".join(s)
+
+
 # ---------------------------------------------------------------- page
 IMPRINTS = [
     dict(id="vessel", name="Vessel Books", logo="vessel-books.png", w=736, h=827, art=vg_vessel,
@@ -1192,15 +1537,12 @@ def build():
         "@@CLASSES@@": css_classes(),
         "@@DEFS@@": DEFS,
         "@@SKY@@": sky_svg(),
-        "@@FAR@@": far_trees(7, blossom=.3),
-        "@@LAWN@@": park_svg(8),
-        "@@HOUSE@@": house_svg(),
-        "@@ROBIN@@": robin_svg(),
-        "@@FRONT@@": border_svg(12),
-        "@@WIS_L@@": wisteria_svg(3, "wis wl"),
-        "@@WIS_R@@": wisteria_svg(4, "wis wr"),
-        "@@CURTAIN_L@@": curtain_svg(13, "cv"),
-        "@@CURTAIN_R@@": curtain_svg(14, "cv"),
+        "@@G_BACK@@": garden_back(),
+        "@@G_MID@@": garden_mid(),
+        "@@CENTER@@": centerpiece_svg(),
+        "@@FRONT@@": eden_border(),
+        "@@BOUGH_L@@": bough(-1, 5),
+        "@@BOUGH_R@@": bough(1, 6),
         "@@FRINGE1@@": fringe_svg(15),
         "@@FRINGE2@@": fringe_svg(16),
         "@@GARLAND@@": garland_svg(17),
