@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garden Park Publishing | Books That Bring Families Together</title>
-<meta name="claude:search" content="A storybook garden website for Garden Park Publishing, a family run book publisher with six imprints. Visitors walk through a sunny painted garden, browse the imprints as seed packets, water a garden bed, and follow links to the Amazon bookshop. Layered, illustrated and gentle, like a children's picture book.">
+<meta name="claude:search" content="A storybook garden website for Garden Park Publishing, a family run book publisher with six imprints. Visitors walk through a sunny painted garden, browse the imprints as seed packets, see the featured Gospel Series books on a garden shelf, and follow links to the Amazon bookshop. Layered, illustrated and gentle, like a children's picture book.">
 <meta name="description" content="Garden Park Publishing is a family run press. Devotionals, stories and puzzle books that bring families closer. Shop all six imprints on Amazon.">
 <meta property="og:title" content="Garden Park Publishing">
 <meta property="og:description" content="Books that bring families together.">
@@ -23,7 +23,7 @@ IDEA    a pop-up storybook: the house stands on an open book in an intimate wall
 PICTURE an upright closed book opens like a pop-up; the house rises with the pages and the garden grows in around it
 COLOUR  seed paper, shutter teal from the logo, leaf greens, poppy for the one action, wisteria and rose as flowers
 TYPE    Fraunces, soft and slightly wonky, set in heavy capitals for titles; Fraunces text for reading
-LAYOUT  hero scene, seed packets, interactive garden with our story, the bookshop, a hedge footer with the name in giant letters
+LAYOUT  hero scene, seed packets, featured books on a garden shelf (The Gospel Series), the bookshop, a hedge footer with the name in giant letters
 */
 :root{@@VARS_DAY@@;--hd1:#234A33;--hd2:#2F5E40;--chip:rgba(251,245,230,.9);--chipline:rgba(30,74,87,.14);color-scheme:light;
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .14 0 0 0 .9 -.33'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -106,7 +106,7 @@ a{color:inherit}
     <div class="post">
       <span class="pole" aria-hidden="true"></span>
       <a class="sign l" href="#imprints" style="--r:-2deg;--i:0;--c:#1E4A57"><span class="board"><b>Imprints</b><small>Six imprints, one family shelf</small></span></a>
-      <a class="sign r" href="#garden" style="--r:1.6deg;--i:1;--c:#3F7A3F"><span class="board"><b>The garden</b><small>Our story, and a watering can</small></span></a>
+      <a class="sign r" href="#featured" style="--r:1.6deg;--i:1;--c:#3F7A3F"><span class="board"><b>Featured</b><small>The Gospel Series</small></span></a>
       <a class="sign l" href="#bookshop" style="--r:-1deg;--i:2;--c:#6A55A6"><span class="board"><b>The bookshop</b><small>Find a book to take home</small></span></a>
       <a class="sign r" href="@@AMZ@@" target="_blank" rel="noopener" style="--r:2deg;--i:3;--c:#CF4A34"><span class="board"><b>Shop on Amazon</b><small>Every title from every imprint</small></span></a>
     </div>
@@ -278,66 +278,90 @@ h2{font-size:clamp(40px,5.8vw,84px)}
 </section>
 
 <style>
-.garden{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 60%)}
-.garland{position:absolute;top:-1px;left:0;width:100%;height:clamp(96px,12vw,190px);z-index:3;display:block}
-.gscene{position:relative;height:clamp(700px,100vh,980px);overflow:hidden}
-.gsvg{position:absolute;inset:0;width:100%;height:100%}
-.gcard{position:absolute;z-index:6;left:max(4vw,20px);top:clamp(130px,13vw,190px);width:min(390px,34vw);padding:30px 30px 26px;background:var(--paper2) var(--grain);border-radius:3px;box-shadow:0 18px 40px rgba(30,30,10,.22),0 2px 3px rgba(30,30,10,.12);transform:rotate(-1.2deg)}
-.gcard h2{font-size:clamp(34px,3.4vw,50px)}
-.gcard p{margin:.8em 0 0;font-size:17px}
-.waterbtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:52px;padding:0 22px 0 16px;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:700 17px/1 'Fraunces',Georgia,serif;cursor:pointer}
-.waterbtn svg{width:28px;height:24px}
-.waterbtn:hover{background:var(--ink);color:var(--paper2)}
-.waterbtn:disabled{opacity:.55;cursor:default}
-.hint{font-size:14.5px!important;font-style:italic;color:var(--soft)}
-.verse{margin:0;padding:0;max-height:0;overflow:hidden;border-top:1.5px dashed transparent;font-style:italic;font-size:19px;line-height:1.45;color:var(--ink);opacity:0;transition:opacity .8s .5s,max-height .8s,padding .8s,margin .8s,border-color .8s}
-.verse cite{display:block;margin-top:6px;font-style:normal;font-size:14.5px;color:var(--soft)}
-.watered .verse{opacity:1;max-height:220px;margin-top:20px;padding-top:14px;border-color:rgba(30,74,87,.3)}
-.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.42);transition:transform 1.6s cubic-bezier(.25,1.35,.45,1) calc(var(--d) + .3s)}
-.watered .grow{transform:none}
-.bloom{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.2);opacity:0;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .4s}
-.watered .bloom{transform:none;opacity:1;transition-delay:calc(var(--d) + 1.2s)}
-.bud{transition:opacity .3s}.watered .bud{opacity:0;transition-delay:calc(var(--d) + 1.1s)}
-.can{transform-box:fill-box;transform-origin:75% 85%;transition:transform .7s cubic-bezier(.5,0,.3,1)}
-.watering .can{transform:translate(-107px,-194px) rotate(-30deg)}
-.drops path{opacity:0}
-.watering .drops path{animation:drop .7s linear calc(.7s + var(--k)) 3}
-@keyframes drop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(105px)}}
-.gbee .hov{animation:hov 3.2s ease-in-out infinite}
-.gbee .bwing{transform-origin:0 -8px;animation:flut .06s linear infinite alternate}
-@keyframes hov{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
-.bub{position:absolute;z-index:5;transform:translate(-50%,-100%);border:0;background:#FFFBF0;color:#1E4A57;border-radius:20px;padding:0 16px;min-width:56px;min-height:42px;font:800 20px/1 'Fraunces',Georgia,serif;letter-spacing:.12em;box-shadow:0 8px 18px rgba(20,20,10,.22);cursor:pointer}
-.bub::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#FFFBF0;border-bottom:0}
-.bub .say,.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.bub[aria-expanded=true]{padding:12px 16px;letter-spacing:0;text-align:left}
-.bub[aria-expanded=true] .dots{display:none}
-.bub[aria-expanded=true] .say{position:static;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;width:max-content;max-width:min(240px,60vw);font:500 15.5px/1.4 'Fraunces',Georgia,serif}
-.bub[hidden]{display:none}
-@media (max-width:1100px){
- .garden{padding-top:clamp(96px,12vw,190px)}
- .gcard{position:relative;left:auto;top:auto;width:auto;max-width:620px;margin:0 auto;transform:none}
- .garden>.gcard{margin-inline:max(18px,calc((100% - 620px)/2))}
- .gscene{height:min(115vw,720px);margin-top:-30px}
+.feat{position:relative;overflow-x:clip;background:linear-gradient(var(--sky1),#F6EACD 58%,var(--sky2));padding:clamp(140px,14vw,214px) 0 clamp(64px,7vw,104px)}
+.feat .garland{position:absolute;top:-1px;left:0;width:100%;height:clamp(96px,12vw,190px);z-index:3;display:block}
+.fhead{text-align:center}
+.fhead h2{font-size:clamp(42px,5.6vw,82px)}
+.fhead .lede{margin:.8em auto 0;max-width:50ch}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:5px 18px 5px 5px;background:var(--paper2);border:1px solid var(--chipline);border-radius:999px;box-shadow:0 6px 16px rgba(40,30,10,.1);color:var(--ink);font-size:15px;font-weight:650;letter-spacing:.01em}
+.eyebrow img{width:38px;height:38px;padding:9px 7px;object-fit:contain;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(30,74,87,.12)}
+.books{--g:clamp(38px,4.8vw,72px);--ph:clamp(16px,1.4vw,21px);--ext:calc(var(--g) / 2 + 22px);list-style:none;margin:clamp(70px,8vw,120px) auto 0;padding:0;max-width:1160px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(44px,6vw,64px)}
+.bk{position:relative;text-align:center}
+.bk-stage{position:relative;padding:0 clamp(2px,.6vw,8px) var(--ph)}
+.bk-stage::after{content:"";position:absolute;z-index:1;left:calc(var(--g) / -2);right:calc(var(--g) / -2);bottom:0;height:var(--ph);background:var(--grain),linear-gradient(#D4A273,var(--wood3) 26%,#A26E45 30%,var(--wood) 62%,var(--wood2));box-shadow:0 20px 22px -14px rgba(40,26,10,.5)}
+.bk:first-child .bk-stage::after{left:calc(-1 * var(--ext));border-radius:4px 0 0 4px}
+.bk:last-child .bk-stage::after{right:calc(-1 * var(--ext));border-radius:0 4px 4px 0}
+.bk-niche{position:absolute;z-index:0;left:-7.5%;right:-7.5%;top:-13%;bottom:var(--ph);border-radius:50% 50% 0 0 / 27% 27% 0 0;background:var(--grain),linear-gradient(color-mix(in srgb,var(--c) 58%,#FBF5E6),color-mix(in srgb,var(--c) 30%,#FBF5E6) 62%,color-mix(in srgb,var(--c) 42%,#FBF5E6));box-shadow:inset 0 16px 30px -12px rgba(40,30,10,.3),inset 0 -10px 18px -12px rgba(40,30,10,.25),0 0 0 6px #FBF5E6,0 0 0 7.5px rgba(30,74,87,.14),0 18px 30px -18px rgba(40,30,10,.3);pointer-events:none}
+.bk-niche::before{content:"";position:absolute;left:50%;top:7%;width:46%;height:30%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,252,240,.7),transparent);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.3,1)}
+.bk-book{position:relative;z-index:2;display:block;border-radius:2px 6px 6px 2px;transform:rotate(var(--t));transform-origin:50% 100%;box-shadow:0 1px 1px rgba(40,30,10,.28),0 10px 14px -6px rgba(40,30,10,.32),0 30px 40px -20px rgba(40,30,10,.5);transition:transform .55s cubic-bezier(.3,1.45,.5,1),box-shadow .45s}
+.bk-book img{display:block;width:100%;height:auto;border-radius:inherit}
+.bk-book::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(70,45,20,.3),rgba(255,255,255,.34) 1.3%,rgba(70,45,20,.14) 2.7%,rgba(255,255,255,.1) 4.4%,transparent 7%),linear-gradient(112deg,transparent 38%,rgba(255,255,255,.3) 48%,transparent 58%);background-size:100% 100%,260% 100%;background-position:0 0,100% 0;background-repeat:no-repeat;transition:background-position 1.1s cubic-bezier(.3,.6,.2,1)}
+.bk-book::after{content:"";position:absolute;z-index:-1;left:3%;right:3%;bottom:-7px;height:14px;background:radial-gradient(closest-side,rgba(30,18,6,.5),transparent)}
+.bk-tag{position:absolute;z-index:2;left:50%;bottom:7%;transform:translate(-50%,10px);opacity:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper2);font:750 14px/1 'Fraunces',Georgia,serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 10px 20px rgba(20,20,10,.32);transition:opacity .3s,transform .45s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.bk:hover .bk-book,.bk:focus-within .bk-book{transform:translateY(-14px) rotate(0);box-shadow:0 1px 1px rgba(40,30,10,.28),0 16px 20px -8px rgba(40,30,10,.3),0 44px 50px -22px rgba(40,30,10,.55)}
+.bk:hover .bk-book::before,.bk:focus-within .bk-book::before{background-position:0 0,0 0}
+.bk:hover .bk-niche::before,.bk:focus-within .bk-niche::before{transform:translateX(-50%) scale(1.5)}
+.bk:hover .bk-tag,.bk:focus-within .bk-tag{opacity:1;transform:translate(-50%,0)}
+.bk-meta{padding-top:clamp(20px,2.2vw,28px)}
+.bk-vol{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border:1.5px solid var(--c);border-radius:999px;background:var(--paper2);color:var(--cd);font-weight:800;font-size:12.5px;line-height:1;letter-spacing:.16em;text-transform:uppercase}
+.bk-vol::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.bk h3{font-size:clamp(26px,2.4vw,35px);margin:.42em 0 .28em}
+.bk-meta p{margin:0 auto;max-width:21ch;font-size:16px;line-height:1.45;font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--text)}
+.bk-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;min-height:44px;color:var(--ink);font-weight:750;font-size:16.5px;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:6px}
+.bk-link svg{width:19px;height:19px;color:var(--pp);transition:transform .25s}
+.bk-link::after{content:"";position:absolute;inset:0;z-index:4;border-radius:10px}
+.bk:hover .bk-link{text-decoration-color:var(--pp)}.bk:hover .bk-link svg{transform:translateX(5px)}
+.bk-link:focus-visible{outline:none}.bk-link:focus-visible::after{outline:3px solid var(--pp);outline-offset:8px}
+.pot{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fcta{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:clamp(44px,5vw,72px);text-align:center}
+.gift{margin:0 0 6px;font-size:clamp(19px,1.7vw,23px);font-weight:700;font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--pp)}
+.facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0;padding:0}
+.facts li{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:1px solid var(--chipline);border-radius:999px;background:rgba(251,245,230,.78);color:var(--text);font-size:14.5px;line-height:1.2}
+.facts svg{width:17px;height:17px;flex:none;fill:var(--l3)}
+.fverse{margin:clamp(44px,5vw,70px) auto 0;max-width:40ch;padding-top:26px;border-top:1.5px dashed rgba(30,74,87,.3);text-align:center;font-style:italic;font-size:clamp(19px,1.8vw,24px);line-height:1.45;font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--ink)}
+.fverse cite{display:block;margin-top:10px;font-style:normal;font-size:14.5px;color:var(--soft)}
+@media (min-width:1200px){
+ .books{--ext:168px;max-width:min(1160px,calc(100vw - 330px))}
+ .pot{display:block;position:absolute;z-index:2;bottom:var(--ph);width:136px;pointer-events:none}
+ .pot-l{left:calc(-1 * var(--ext) + 10px)}.pot-r{right:calc(-1 * var(--ext) + 10px)}
+ .pot svg{display:block;width:100%;height:auto;overflow:visible}
 }
+@media (max-width:860px){
+ .books{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;padding:0 8px;--g:clamp(40px,10vw,56px);--ext:calc(var(--g) / 2 + 12px);row-gap:clamp(64px,12vw,84px)}
+ .bk-niche{left:-6%;right:-6%;top:-11%}
+ .bk:first-child .bk-stage::after,.bk:last-child .bk-stage::after{left:calc(var(--g) / -2);right:calc(var(--g) / -2);border-radius:0}
+ .bk:nth-child(odd) .bk-stage::after{left:calc(-1 * var(--ext));border-radius:4px 0 0 4px}
+ .bk:nth-child(even) .bk-stage::after{right:calc(-1 * var(--ext));border-radius:0 4px 4px 0}
+ .bk-meta p{font-size:15px}
+ .bk-tag{font-size:12.5px;padding:8px 12px}
+}
+@media (hover:none){.bk-tag{display:none}}
 </style>
-<section class="garden" id="garden" aria-labelledby="gar-h">
+<section class="feat" id="featured" aria-labelledby="feat-h">
   @@GARLAND@@
-  <div class="gcard">
-    <h2 id="gar-h" class="inky">Planted close to home</h2>
-    <p>Garden Park is a family run press. We make books parents can hand to their kids with confidence: stories for bedtime, devotionals that open gentle conversations about faith, and puzzle books that bring every generation to the same table.</p>
-    <p>Every title follows one rule. Bring families closer.</p>
-    <button class="waterbtn" type="button"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M3,8H17L16,21H4Z" fill="currentColor"/><path d="M16,10L25,4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M23,2L28,1.4L26.6,6Z" fill="currentColor"/><path d="M6,8C6,3 14,3 14,8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Water the garden</span></button>
-    <p class="hint">Or tap a speech bubble to hear from the garden.</p>
-    <blockquote class="verse" aria-live="polite">I have planted, Apollos watered; but God gave the increase.<cite>1 Corinthians 3:6, KJV</cite></blockquote>
-  </div>
-  <div class="gscene">
-    @@GARDEN@@
-    <button class="bub" type="button" data-anchor="a-snail" aria-expanded="false" hidden><span class="dots" aria-hidden="true">•••</span><span class="say"><span class="vh">The snail says: </span>No rush. A devotional a day is how a habit grows.</span></button>
-    <button class="bub" type="button" data-anchor="a-bee" aria-expanded="false" hidden><span class="dots" aria-hidden="true">•••</span><span class="say"><span class="vh">The bee says: </span>Busy hands, sharp minds. That is what the puzzle books are for.</span></button>
-    <button class="bub" type="button" data-anchor="a-bird" aria-expanded="false" hidden><span class="dots" aria-hidden="true">•••</span><span class="say"><span class="vh">The sparrow says: </span>A good story is better the second time. Ask any child at bedtime.</span></button>
+  <div class="wrap">
+    <div class="fhead">
+      <p class="eyebrow"><img src="logos/vessel-mark.png" alt="" width="132" height="94" loading="lazy">Featured from Vessel Books</p>
+      <h2 id="feat-h" class="inky">The Gospel Series</h2>
+      <p class="lede">Four large print word search books, one for each Gospel. Every volume holds 50 puzzles and 500 Bible words. Made for quiet mornings, Bible study groups and the family table.</p>
+    </div>
+    <ol class="books">
+@@FEATURED@@
+    </ol>
+    <div class="fcta">
+      <p class="gift">Start with Matthew, or give all four.</p>
+      <a class="cta" href="@@SERIES@@" target="_blank" rel="noopener">@@BRUSH@@<span>Shop the full series</span>@@ARROW@@</a>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,12C12,6 7,4 3,4C3,9 6,12 12,12Z"/><path d="M12,10C12,5 16,2 21,2C21,7 17,10 12,10Z"/><path d="M11,22V11h2v11Z"/></svg>Large print</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,12C12,6 7,4 3,4C3,9 6,12 12,12Z"/><path d="M12,10C12,5 16,2 21,2C21,7 17,10 12,10Z"/><path d="M11,22V11h2v11Z"/></svg>50 puzzles per book</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,12C12,6 7,4 3,4C3,9 6,12 12,12Z"/><path d="M12,10C12,5 16,2 21,2C21,7 17,10 12,10Z"/><path d="M11,22V11h2v11Z"/></svg>500 Bible words per book</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,12C12,6 7,4 3,4C3,9 6,12 12,12Z"/><path d="M12,10C12,5 16,2 21,2C21,7 17,10 12,10Z"/><path d="M11,22V11h2v11Z"/></svg>8.5 x 11 inch paperback</li>
+      </ul>
+    </div>
+    <blockquote class="fverse">But these are written, that ye might believe that Jesus is the Christ, the Son of God; and that believing ye might have life through his name.<cite>John 20:31, KJV</cite></blockquote>
   </div>
 </section>
-<noscript><style>.verse{opacity:1;max-height:none;margin-top:20px}.grow{transform:none}.bloom{opacity:1;transform:none}.bud{opacity:0}.waterbtn{display:none}.hint{display:none}</style></noscript>
 
 <style>
 .shop{position:relative;padding:0}
@@ -394,7 +418,7 @@ h2{font-size:clamp(40px,5.8vw,84px)}
     <blockquote class="ps">One generation shall praise thy works to another, and shall declare thy mighty acts.<cite>Psalm 145:4, KJV</cite></blockquote>
     <div class="cols">
       <div><h3>Imprints</h3><ul><li><a href="#vessel">Vessel Books</a></li><li><a href="#originals">Garden Park Originals</a></li><li><a href="#pop-pop">Pop Pop!</a></li><li><a href="#big-little-life">Big Little Life</a></li><li><a href="#w-series">W Series</a></li><li><a href="#prompt-academy">Prompt Academy</a></li></ul></div>
-      <div><h3>Explore</h3><ul><li><a href="#garden">The garden</a></li><li><a href="#bookshop">The bookshop</a></li></ul></div>
+      <div><h3>Explore</h3><ul><li><a href="#featured">The Gospel Series</a></li><li><a href="#bookshop">The bookshop</a></li></ul></div>
       <div><h3>Garden Park</h3><ul><li><a href="@@AMZ@@" target="_blank" rel="noopener">Shop on Amazon</a></li><li><a href="https://contrarian.apostrophie.org" target="_blank" rel="noopener">Site by Contrarian</a></li><li>An Apostrophie company</li></ul></div>
     </div>
   </div>
@@ -468,28 +492,6 @@ if (!reduce) {
   requestAnimationFrame(frame);
 }
 
-/* speech bubbles placed on the creatures */
-const scene = document.querySelector('.gscene');
-const bubs = [...scene.querySelectorAll('.bub')];
-function placeBubbles() {
-  const r = scene.getBoundingClientRect();
-  bubs.forEach(b => {
-    const a = document.getElementById(b.dataset.anchor);
-    const q = a ? a.getBoundingClientRect() : null;
-    if (!q || (q.width === 0 && q.height === 0)) { b.hidden = true; return; }
-    const x = q.left + q.width / 2 - r.left, y = q.top + q.height / 2 - r.top;
-    b.hidden = !(x > 40 && x < r.width - 40 && y > 40);
-    b.style.left = x + 'px'; b.style.top = y + 'px';
-  });
-}
-const sceneObs = new ResizeObserver(placeBubbles); sceneObs.observe(scene);
-addEventListener('load', placeBubbles);
-bubs.forEach(b => b.addEventListener('click', () => {
-  const open = b.getAttribute('aria-expanded') !== 'true';
-  bubs.forEach(o => o.setAttribute('aria-expanded', 'false'));
-  b.setAttribute('aria-expanded', open);
-}));
-
 /* footer name fills the width */
 const wm = document.querySelector('.wm');
 function fitName() {
@@ -501,16 +503,6 @@ fitName();
 new ResizeObserver(fitName).observe(wm.parentElement);
 if (document.fonts) document.fonts.ready.then(fitName);
 
-/* water the garden */
-const garden = document.getElementById('garden'), waterBtn = garden.querySelector('.waterbtn');
-waterBtn.addEventListener('click', () => {
-  if (reduce) { garden.classList.add('watered'); waterBtn.querySelector('span').textContent = 'Watered'; return; }
-  garden.classList.remove('watered');
-  garden.classList.add('watering');
-  waterBtn.disabled = true;
-  setTimeout(() => garden.classList.add('watered'), 1300);
-  setTimeout(() => { garden.classList.remove('watering'); waterBtn.disabled = false; waterBtn.querySelector('span').textContent = 'Water again'; }, 3000);
-});
 }
 </script>
 </body>

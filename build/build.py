@@ -796,6 +796,7 @@ def tulips(x, base, delay, kind):
     return f'<g class="grow" style="--d:{delay}s">{use(kind, x, base, -4, 1.3)}{use(kind, x+16, base, 6, 1.1)}</g>'
 
 
+# Not used since Dec 12, 2026: the Gospel Series shelf replaced the garden section. Kept for reuse.
 def garden_svg():
     rr = random.Random(51)
     s = ['<svg class="gsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">']
@@ -1513,6 +1514,81 @@ def menu_imprints():
     return "".join(out)
 
 
+# ---------------------------------------------------------------- featured books: The Gospel Series (Vessel Books)
+# Covers in books/ are the right half (front cover) of each full wrap, at 480 and 960 wide.
+# Each Amazon link was checked against its product title on Dec 12, 2026.
+SERIES = "https://www.amazon.com/dp/B0FN7XZLYY?binding=paperback"
+FEATURED = [
+    dict(slug="matthew", name="Matthew", vol="I", asin="B0FG7H8XLQ", c="#DCB1BC", cd="#8E4058", t=-.8,
+         line="The Gospel of the promised King.", flowers="red and pink roses"),
+    dict(slug="mark", name="Mark", vol="II", asin="B0FNL7HP56", c="#518E6D", cd="#2F6B4C", t=.6,
+         line="The Gospel of the Servant who came to give His life.", flowers="white roses and eucalyptus"),
+    dict(slug="luke", name="Luke", vol="III", asin="B0FTWVQBR2", c="#8C9FC3", cd="#475E92", t=-.5,
+         line="The Gospel of the Savior who came to seek and to save the lost.", flowers="blue hydrangeas and bluebells"),
+    dict(slug="john", name="John", vol="IV", asin="B0FTXBPDLY", c="#F6E09E", cd="#7A5808", t=.8,
+         line="The Gospel of the Word made flesh.", flowers="yellow roses and a butterfly"),
+]
+
+
+def featured_books():
+    out = []
+    for i, b in enumerate(FEATURED):
+        url = f"https://www.amazon.com/dp/{b['asin']}"
+        pot = ""
+        if i == 0:
+            pot = f'<span class="pot pot-l" aria-hidden="true">{shelf_pot(31, "l")}</span>'
+        elif i == len(FEATURED) - 1:
+            pot = f'<span class="pot pot-r" aria-hidden="true">{shelf_pot(32, "r")}</span>'
+        out.append(f'''<li class="bk" style="--c:{b["c"]};--cd:{b["cd"]};--t:{b["t"]}deg">
+<div class="bk-stage">{pot}<span class="bk-niche" aria-hidden="true"></span><span class="bk-book"><picture><source type="image/webp" srcset="books/{b["slug"]}-480.webp 480w, books/{b["slug"]}-960.webp 960w" sizes="(max-width:860px) 44vw, 240px"><img src="books/{b["slug"]}-480.jpg" srcset="books/{b["slug"]}-480.jpg 480w, books/{b["slug"]}-960.jpg 960w" sizes="(max-width:860px) 44vw, 240px" width="960" height="1232" loading="lazy" decoding="async" alt="Cover of Holy Bible Word Search, The Gospel Series, Volume {b["vol"]}, {b["name"]}, with {b["flowers"]}."></picture><span class="bk-tag" aria-hidden="true">Shop on Amazon</span></span></div>
+<div class="bk-meta"><span class="bk-vol">Vol. {b["vol"]}</span><h3>{b["name"]}</h3><p>{b["line"]}</p>
+<a class="bk-link" href="{url}" target="_blank" rel="noopener">Shop {b["name"]}<span class="vh"> on Amazon</span>{ICON_ARROW}</a></div>
+</li>''')
+    return "\n".join(out)
+
+
+def shelf_pot(seed, side):
+    """A small terracotta pot with a rose bush that sits on the end of the book shelf.
+    The pot stands on y=200; trailing leaves fall over the shelf edge on the side that faces the books."""
+    rr = random.Random(seed)
+    roses = ["roP", "roP", "roW", "roP"] if side == "l" else ["roA", "roW", "roA", "roW"]
+    inner = 1 if side == "l" else -1
+    s = ['<svg viewBox="0 0 200 200" overflow="visible" aria-hidden="true"><g filter="url(#paint)">']
+    # stems
+    tops = []
+    for _ in range(6):
+        tx, ty = 100 + rr.uniform(-52, 52), 70 + rr.uniform(-26, 30)
+        tops.append((tx, ty))
+        s.append(f'<path class="s-l1" stroke-width="3" d="M{n(100 + rr.uniform(-8, 8))},150Q{n((100 + tx) / 2 + rr.uniform(-10, 10))},{n((150 + ty) / 2 + 16)} {n(tx)},{n(ty)}"/>')
+    # leaves: dark at the back, light at the front
+    pts = []
+    for _ in range(34):
+        a, r = rr.uniform(0, 2 * math.pi), math.sqrt(rr.random())
+        pts.append((100 + math.cos(a) * r * 64, 104 + math.sin(a) * r * 46))
+    pts.sort(key=lambda p: p[1])
+    for k, (x, y) in enumerate(pts):
+        lid = "lfA" if k < 12 else ("lfB" if k < 24 else "lfC")
+        s.append(use(lid, x, y, rr.uniform(0, 360), rr.uniform(.3, .46)))
+    # trailing stem over the shelf edge, toward the books
+    sx0 = 100 + inner * 44
+    tr = [(sx0 + inner * t * 34, 150 + t * t * 92) for t in frange(0, 1, .125)]
+    s.append('<path class="s-l2" stroke-width="2.2" d="M' + " ".join(f"{n(x)},{n(y)}" for x, y in tr) + '"/>')
+    for k, (x, y) in enumerate(tr[1:]):
+        s.append(use(rr.choice(["lfB", "lfC"]), x, y, (20 if inner > 0 else 160) + rr.uniform(-40, 40) + (k % 2) * (70 * -inner), rr.uniform(.2, .28)))
+    # roses
+    for k, (x, y) in enumerate(sorted(tops, key=lambda p: p[1])):
+        s.append(use(roses[k % len(roses)], x, y, rr.uniform(0, 90), rr.uniform(.72, .95)))
+    # the pot
+    s.append('<ellipse class="soil" cx="100" cy="151" rx="46" ry="6"/>'
+             '<path class="tc" d="M58,158H142L133,200H67Z"/>'
+             '<path class="tc2" opacity=".45" d="M58,158H142L141,164H59Z"/>'
+             '<path fill="#fff" opacity=".16" d="M70,166H80L76,196H72Z"/>'
+             '<rect class="tc2" x="52" y="146" width="96" height="14" rx="3"/>'
+             '<rect fill="#fff" opacity=".18" x="56" y="148" width="88" height="3" rx="1.5"/>')
+    s.append("</g></svg>")
+    return "".join(s)
+
+
 BRUSH = ('<svg class="brush" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#paint)" class="pp" '
          'd="M14,22C60,10 150,8 236,10C262,10 286,8 294,16C298,24 290,30 296,38C300,48 292,56 286,62C240,72 150,74 70,72C46,72 22,74 10,66C2,58 8,50 4,42C0,32 4,26 14,22Z"/>'
          '<path class="pp" opacity=".6" d="M30,70C80,76 190,78 270,70L268,74C190,80 80,80 30,74Z"/></svg>')
@@ -1547,7 +1623,8 @@ def build():
         "@@FRINGE2@@": fringe_svg(16),
         "@@GARLAND@@": garland_svg(17),
         "@@PACKETS@@": packets(),
-        "@@GARDEN@@": garden_svg(),
+        "@@FEATURED@@": featured_books(),
+        "@@SERIES@@": SERIES,
         "@@SHOP@@": shop_svg(),
         "@@HEDGE@@": hedge_top(),
         "@@HOG@@": hedgehog_svg(),
