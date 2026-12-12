@@ -1522,9 +1522,9 @@ FEATURED = [
     dict(slug="matthew", name="Matthew", vol="I", asin="B0FG7H8XLQ", c="#DCB1BC", cd="#8E4058", t=-.8,
          line="The Gospel of the promised King.", flowers="red and pink roses"),
     dict(slug="mark", name="Mark", vol="II", asin="B0FNL7HP56", c="#518E6D", cd="#2F6B4C", t=.6,
-         line="The Gospel of the Servant who came to give His life.", flowers="white roses and eucalyptus"),
+         line="The Gospel of the Servant who gave His life.", flowers="white roses and eucalyptus"),
     dict(slug="luke", name="Luke", vol="III", asin="B0FTWVQBR2", c="#8C9FC3", cd="#475E92", t=-.5,
-         line="The Gospel of the Savior who came to seek and to save the lost.", flowers="blue hydrangeas and bluebells"),
+         line="The Gospel of the Savior who seeks the lost.", flowers="blue hydrangeas and bluebells"),
     dict(slug="john", name="John", vol="IV", asin="B0FTXBPDLY", c="#F6E09E", cd="#7A5808", t=.8,
          line="The Gospel of the Word made flesh.", flowers="yellow roses and a butterfly"),
 ]
